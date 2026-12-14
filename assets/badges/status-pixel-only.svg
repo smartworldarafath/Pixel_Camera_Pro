@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="91" height="22" viewBox="0 0 91 22" role="img" aria-label="PIXEL HW">
+  <rect x="0.5" y="0.5" width="90" height="21" rx="10.5" fill="#24182C" stroke="#8957E5" stroke-width="1"/>
+  <circle cx="12" cy="11" r="3" fill="#A371F7">
+    <animate attributeName="opacity" values="1;0.45;1" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <g fill="#C297FF">
+  <path transform="translate(22.50,14.60) scale(0.00547,-0.00547)" d="M487 494V0H164V1434H670Q1212 1434 1212 977Q1212 761 1056.5 627.5Q901 494 641 494ZM487 1186V739H614Q872 739 872 965Q872 1186 614 1186Z"/>
+  <path transform="translate(29.93,14.60) scale(0.00547,-0.00547)" d="M487 0H164V1434H487Z"/>
+  <path transform="translate(34.03,14.60) scale(0.00547,-0.00547)" d="M1335 0H952L705 467Q691 493 676 563H672Q665 530 639 463L391 0H6L463 717L45 1434H438L643 1004Q667 953 686 883H690Q702 925 735 1008L963 1434H1323L893 723Z"/>
+  <path transform="translate(41.92,14.60) scale(0.00547,-0.00547)" d="M1024 0H164V1434H991V1171H487V852H956V590H487V262H1024Z"/>
+  <path transform="translate(48.43,14.60) scale(0.00547,-0.00547)" d="M1018 0H164V1434H487V262H1018Z"/>
+  <path transform="translate(58.34,14.60) scale(0.00547,-0.00547)" d="M1405 0H1081V584H487V0H164V1434H487V862H1081V1434H1405Z"/>
+  <path transform="translate(67.47,14.60) scale(0.00547,-0.00547)" d="M2040 1434 1661 0H1303L1065 920Q1046 992 1042 1081H1038Q1029 983 1012 920L768 0H395L18 1434H371L573 479Q586 418 592 315H598Q602 392 627 483L887 1434H1233L1468 471Q1481 418 1491 317H1495Q1499 396 1516 477L1714 1434Z"/>
+  </g>
+</svg>
