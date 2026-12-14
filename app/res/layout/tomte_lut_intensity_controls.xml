@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.apps.camera.ui.views.TouchInterceptingLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@id/tomte_lut_intensity_controls"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="bottom|center_horizontal"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:visibility="gone">
+    <androidx.compose.ui.platform.ComposeView
+        android:id="@id/tomte_lut_intensity_slider"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+</com.google.android.apps.camera.ui.views.TouchInterceptingLayout>
