@@ -1,0 +1,26 @@
+# Build artifacts & prebuilt binaries (distributed via GitHub Releases)
+*.apk
+*.apkm
+*.aab
+*.idsig
+*.so
+app/build/
+
+# Signing keys & secrets (NEVER commit)
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+google-services.json
+credentials.json
+
+# Python / IDE / OS
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*.log
