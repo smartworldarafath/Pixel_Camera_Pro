@@ -132,7 +132,7 @@ Instead of relying on hardcoded Pixel device allowlists or closed Play feature s
 
 ## Setup and Permissions
 
-1. Download **`PixelCamera_11.3_Universal_Android11Plus.apk`** from the [Latest Release](https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/latest) (`~789 MB` standalone universal package — no extra split APKs needed).
+1. Download the standalone **`arm64-v8a`** APK that fits your phone from the [Latest Release (`Pro` / `Balanced` / `Lite`)](https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/latest) (`262–438 MiB` — or grab the full verified [`Universal` (`789 MiB`)](https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/tag/v11.3.038-universal) bundle if you want every module included).
 2. Install the APK on any `arm64-v8a` device running **Android 11 to Android 16+** (`Camera2 FULL` or `LEVEL_3`) and allow **Camera**, **Microphone**, and **Photos & videos** permissions when prompted.
 3. On Vivo OriginOS, Xiaomi HyperOS, Oppo ColorOS, or Samsung One UI, allow **Background activity / Unrestricted battery** if you use long **Night Sight (`40s`)** or background HDR+ processing.
 
