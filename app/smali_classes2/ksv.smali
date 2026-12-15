@@ -2961,6 +2961,15 @@
     return v0
 
     :cond_0
+    invoke-static {p0}, LGCamAuxSocGuard;->overrideFlag(Ljava/lang/String;)I
+
+    move-result v1
+
+    if-ltz v1, :cond_guard_pass
+
+    return v1
+
+    :cond_guard_pass
     const-string v1, "camera.hotshot"
 
     invoke-virtual {v1, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z

@@ -747,6 +747,8 @@
 
     sput-object p0, LGCamAux;->appContext:Landroid/content/Context;
 
+    invoke-static {p0}, LGCamAuxSocGuard;->init(Landroid/content/Context;)V
+
     :cond_0
     return-void
 .end method
@@ -1285,6 +1287,213 @@
 
     invoke-static {p0, v1, v2}, LGCamAux;->safeSetFloat(Lksv;Lkqi;Ljava/lang/Float;)V
 
+    invoke-static {p0}, LGCamAux;->applySocDefaults(Lksv;)V
+
+    return-void
+.end method
+
+.method private static applySocDefaults(Lksv;)V
+    .locals 3
+
+    sget-object v0, LGCamAux;->appContext:Landroid/content/Context;
+
+    invoke-static {v0}, LGCamAuxSocGuard;->init(Landroid/content/Context;)V
+
+    invoke-static {}, LGCamAuxSocGuard;->getSocVendor()I
+
+    move-result v0
+
+    const/4 v1, 0x3
+
+    if-ne v0, v1, :cond_non_tensor
+
+    return-void
+
+    :cond_non_tensor
+    const/4 v0, 0x0
+
+    const/4 v2, 0x1
+
+    sget-object v1, Lksd;->d:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lksf;->g:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrh;->q:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrh;->O:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrv;->P:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrv;->Q:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrv;->ar:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkpx;->d:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkpx;->e:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkpx;->g:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkpx;->h:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqc;->C:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqc;->D:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqc;->P:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqc;->O:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkri;->j:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->aG:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->aH:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->aE:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->aB:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->aC:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->aI:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->aM:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->aW:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->O:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->N:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrl;->k:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrx;->e:Lkqi;
+
+    invoke-static {p0, v1, v2}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    invoke-static {}, LGCamAuxSocGuard;->getSocVendor()I
+
+    move-result v1
+
+    const/4 v2, 0x4
+
+    if-eq v1, v2, :cond_check_gpu_guard
+
+    sget-object v1, Lksf;->e:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lksf;->f:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    :cond_check_gpu_guard
+    invoke-static {}, LGCamAuxSocGuard;->isCpuGpuGuardActive()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_done_soc
+
+    sget-object v1, Lkqx;->am:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->an:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrv;->ai:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrh;->G:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrh;->ac:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkpx;->f:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->aa:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->U:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->V:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkrv;->ab:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    sget-object v1, Lkqx;->Y:Lkqi;
+
+    invoke-static {p0, v1, v0}, LGCamAux;->safeSetBool(Lksv;Lkqi;Z)V
+
+    :cond_done_soc
     return-void
 .end method
 

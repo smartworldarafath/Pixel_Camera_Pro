@@ -9,26 +9,26 @@ window.PIXEL_CAM_BUILDS = {
     versionCode: "69858628",
     releaseTag: "v11.3.038-tiers",
     url: "https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Pro_arm64-v8a.apk",
-    sizeLabel: "438.05 MiB",
-    bytesLabel: "459,327,136 bytes",
+    sizeLabel: "438.04 MiB",
+    bytesLabel: "459,318,944 bytes",
     savingsLabel: "44.5% smaller than Universal",
     abi: "arm64-v8a (64-bit)",
     androidRange: "Android 11 – 16+ (minSdk 30 · targetSdk 36)",
     camera2Req: "Camera2 FULL or LEVEL_3",
     nativeLibsCount: "22 compressed (.so)",
     assetsCount: "61 bundled",
-    sha256: "43012357abbee2ca210db23354e8d3efa533467976d2885732c0add642e73809",
+    sha256: "11226be7f26c7beb9bb43991f57ab5de23b237bac05d177b3f90f4b280330aee",
     certSha256: "9da2031ef80a3e2c268c4dc05bc2428c08ab851eb796f5aa2c0c2b7baa5bcbc8",
-    verifiedNote: "Structurally verified (zipalign, apksigner v1/v2/v3, extractNativeLibs=true). Runtime live-testing after trimming is pending; Universal 789 MiB stays available as fallback.",
+    verifiedNote: "Structurally verified (SocGuard JVM suite, zipalign, apksigner v1/v2/v3, aapt2, extractNativeLibs=true). Runtime MediaTek/Exynos/Snapdragon open-app testing after hardening pending on hardware.",
     previewScreen: "assets/screen-pro.jpg",
     previewCaption: "Pro 12MP / 24MP / 50MP & RAW",
     included: [
+      "GCamAuxSocGuard runtime hardening for MediaTek, Exynos & Snapdragon (CPU finish fallback, TPU/GXP/OpenCL crash blocks)",
       "Core libgcastartup engine & HDR+ / Sabre / Night Sight 40s",
       "Full 0.6× Ultra Wide to 50× Pro Zoom & Capture Crop Clamp",
       "Selfie HD Mode + Portrait 1.5×–5× & AMBER Portrait Video",
       "Video 1080p (24/30/60/120fps), 4K (30/60fps), 8K & Macro",
-      "Panorama (libcyclops) & 360° Photo Sphere (liblightcycle)",
-      "Face Unblur, Action Pan, Top Shot/Palm Timer, SmartZoom & Audio Speech Enhancer"
+      "Panorama (libcyclops), 360° Photo Sphere, Face Unblur, Action Pan, Top Shot, SmartZoom & Audio Speech Enhancer"
     ],
     trimmed: [
       "Unusable Pixel EdgeTPU Add Me (210 MiB — non-Pixel SoC HW blocked)",
@@ -47,19 +47,20 @@ window.PIXEL_CAM_BUILDS = {
     releaseTag: "v11.3.038-tiers",
     url: "https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Balanced_arm64-v8a.apk",
     sizeLabel: "367.38 MiB",
-    bytesLabel: "385,229,225 bytes",
+    bytesLabel: "385,221,033 bytes",
     savingsLabel: "53.4% smaller than Universal",
     abi: "arm64-v8a (64-bit)",
     androidRange: "Android 11 – 16+ (minSdk 30 · targetSdk 36)",
     camera2Req: "Camera2 FULL or LEVEL_3",
     nativeLibsCount: "18 compressed (.so)",
     assetsCount: "53 bundled",
-    sha256: "055023db9cb90a5a07e417e143a35a5b40285417c50b2fa5db95ff0e7c3fda79",
+    sha256: "f1a13a5f60d7dadb230ae2ec71aea1325539c123b9579674e5ac3f85f9f6f3a1",
     certSha256: "9da2031ef80a3e2c268c4dc05bc2428c08ab851eb796f5aa2c0c2b7baa5bcbc8",
-    verifiedNote: "Structurally verified (zipalign, apksigner v1/v2/v3, extractNativeLibs=true). Trims heavy TPU audio/gesture packs to reduce RAM & storage pressure on 6GB–8GB mid-rangers.",
+    verifiedNote: "Structurally verified (SocGuard JVM suite, zipalign, apksigner v1/v2/v3, extractNativeLibs=true). Trims heavy TPU/audio packs & guards missing split calls dynamically.",
     previewScreen: "assets/screen-portrait.jpg",
     previewCaption: "Portrait 1.5×–5× & AMBER Bokeh",
     included: [
+      "GCamAuxSocGuard runtime MediaTek/Exynos/Snapdragon protection & omitted-split gating",
       "Core libgcastartup engine & full HDR+ / AWB color tables",
       "Photo 0.6×–50× Zoom, 12MP / 24MP / 50MP Pro & Selfie HD",
       "Full Pixel Portrait depth models (103 MiB) + GCamAuxBokeh + AMBER Video",
@@ -81,21 +82,22 @@ window.PIXEL_CAM_BUILDS = {
     versionCode: "69858628",
     releaseTag: "v11.3.038-tiers",
     url: "https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Lite_arm64-v8a.apk",
-    sizeLabel: "261.95 MiB",
-    bytesLabel: "274,679,598 bytes",
-    savingsLabel: "66.8% smaller (1/3rd size)",
+    sizeLabel: "264.23 MiB",
+    bytesLabel: "277,068,025 bytes",
+    savingsLabel: "66.5% smaller (1/3rd size)",
     abi: "arm64-v8a (64-bit ONLY)",
     androidRange: "Android 11 – 16+ (minSdk 30 · targetSdk 36)",
     camera2Req: "Camera2 FULL or LEVEL_3",
     nativeLibsCount: "18 compressed (.so)",
-    assetsCount: "29 bundled",
-    sha256: "25d1452cc24ccdbe06056d093a927166820154ce224ce2873a2cb2fdd1792e42",
+    assetsCount: "33 bundled (incl. camera_vkp)",
+    sha256: "760fa5e8f608de303a2934aa1889235be067dcdc799cc92cc2b01c573525430a",
     certSha256: "9da2031ef80a3e2c268c4dc05bc2428c08ab851eb796f5aa2c0c2b7baa5bcbc8",
-    verifiedNote: "Structurally verified slim APK for 4GB RAM / 64GB storage 64-bit phones. Trims 103 MiB Pixel portrait matting assets while preserving GCamAuxBokeh & AMBER GLES shader blur.",
+    verifiedNote: "Structurally verified slim APK for 4GB RAM / 64GB 64-bit phones. Includes camera_vkp startup assets, low-RAM GPU/ZSL guard & CPU GCamAuxBokeh portrait blur.",
     previewScreen: "assets/screen-night.jpg",
     previewCaption: "Night Sight 40s & HDR+ Core",
     included: [
-      "Core libgcastartup engine & essential HDR+ / Night Sight models (85 MiB)",
+      "GCamAuxSocGuard low-memory (<=4.5GB) GPU/ZSL guard & omitted-split gating",
+      "Core libgcastartup engine & essential HDR+ / Night Sight models (85 MiB) + VKP startup assets",
       "Photo 0.6×–50× Zoom, 12/24/50MP Pro & Selfie HD",
       "Custom GCamAuxBokeh JPEG & AMBER GLES Portrait Video blur",
       "Video 1080p / 4K + Night Sight 40s Slider",
@@ -116,23 +118,24 @@ window.PIXEL_CAM_BUILDS = {
     versionCode: "69858628",
     releaseTag: "v11.3.038-universal",
     url: "https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-universal/PixelCamera_11.3_Universal_Android11Plus.apk",
-    sizeLabel: "788.95 MiB",
-    bytesLabel: "827,276,093 bytes",
-    savingsLabel: "Live-verified full all-in-one bundle",
+    sizeLabel: "788.94 MiB",
+    bytesLabel: "827,267,901 bytes",
+    savingsLabel: "SoC-hardened complete all-in-one bundle",
     abi: "arm64-v8a (64-bit)",
     androidRange: "Android 11 – 16+ (minSdk 30 · targetSdk 36)",
     camera2Req: "Camera2 FULL or LEVEL_3",
     nativeLibsCount: "23 stored uncompressed (.so)",
     assetsCount: "199 bundled",
-    sha256: "d67c9bb6733bd23168bb952d7339938e2fd01f7a65f688937dcc0f55b476bdc6",
+    sha256: "b14bc3d6b9d224699f49cdfe6a585fe6bcebbd1e821274aa5c914db95a19199c",
     certSha256: "9da2031ef80a3e2c268c4dc05bc2428c08ab851eb796f5aa2c0c2b7baa5bcbc8",
-    verifiedNote: "Live-tested standalone package with zero splits required. Ideal if storage/bandwidth is unlimited or as guaranteed fallback.",
+    verifiedNote: "Complete all-18-split standalone package updated with GCamAuxSocGuard MediaTek/Exynos/Snapdragon protection (pre-hardening build was live-verified on hardware).",
     previewScreen: "assets/screen-photo.jpg",
-    previewCaption: "All 18 Splits · Live Verified",
+    previewCaption: "All 18 Splits · SoC Hardened",
     included: [
+      "GCamAuxSocGuard runtime hardening across MediaTek, Exynos & Snapdragon",
       "All 18 Play feature split packs + 23 uncompressed native libraries",
       "Zero APK install-time extraction delay (extractNativeLibs=false)",
-      "Verified directly on live Android hardware with Photo, Video, Portrait, Night & 360°"
+      "Photo, Video 1080p120/4K60/8K, Portrait 1.5–5×, Night 40s & 360° Photo Sphere"
     ],
     trimmed: [
       "None — untouched full archive (Note: Add Me remains hardware-blocked on non-Pixel SoCs)"
@@ -233,3 +236,79 @@ window.ANDROID_PHONES = [
   { id: "honor-magic6-pro", brand: "Honor", name: "Honor Magic6 Pro / 200 Pro", modelCode: "BVL-N49 / ELP-NX9", soc: "Snapdragon 8 Gen 3 / 8s Gen 3", ram: "12 GB", os: "MagicOS 8 (Android 14–15)", abi: "arm64-v8a", camera2: "LEVEL_3 · Pill Cutout", cameras: "50MP Variable + 180MP / 50MP Tele + 50MP UW · 50MP + ToF", tier: "pro", cutout: "pill", edgeStyle: "curved", osTag: "MagicOS 8", reason: "Snapdragon 8-series flagship matches Pro Edition 50MP & Night Sight 40s." },
   { id: "itel-s24", brand: "itel", name: "itel S24 / P55 5G", modelCode: "S667LN", soc: "Helio G91 / Dimensity 6080", ram: "4 / 8 GB", os: "itel OS 13.5 (Android 13–14)", abi: "arm64-v8a", camera2: "LIMITED / FULL", cameras: "108MP Main · 8MP Front", tier: "lite", cutout: "center-punch", edgeStyle: "flat", osTag: "itel OS", reason: "Lite Edition minimizes RAM footprint on budget itel devices (requires 64-bit arm64-v8a OS & Camera2 FULL)." }
 ];
+
+/**
+ * Classifies a device's SoC string into MediaTek / Exynos / Snapdragon / Tensor / Dual / 32-bit
+ * and returns the exact GCamAuxSocGuard runtime hardening behavior active in the APK.
+ */
+window.getSocProfile = function (phone) {
+  if (!phone || phone.tier === "unsupported") {
+    return {
+      vendor: "32-bit OS Blocked",
+      chipClass: "unsupported",
+      engineMode: "Unsupported ABI (requires arm64-v8a)",
+      stabilityNote: "32-bit armeabi-v7a Android cannot load 64-bit Pixel Camera 11.3 libraries."
+    };
+  }
+  const s = `${phone.soc || ""} ${phone.name || ""}`.toLowerCase();
+  const hasMtk = /dimensity|helio|mediatek|mt6|mt8/.test(s);
+  const hasSd = /snapdragon|sd\s*\d|8 elite|8s?\s*gen|7[+s]?\s*gen|6s?\s*gen|4\s*gen|778g|695|685|888/.test(s);
+  const hasExynos = /exynos/.test(s);
+  const hasTensor = /tensor|pixel/.test(s);
+
+  if (hasTensor) {
+    return {
+      vendor: "Tensor Native",
+      chipClass: "tensor",
+      engineMode: "Native Pixel Pipeline · EdgeTPU Active",
+      stabilityNote: "Pixel Tensor silicon runs native HDR+, Sabre, and Pixel camera pipeline directly."
+    };
+  }
+  if ((hasMtk && hasSd) || (hasExynos && hasSd)) {
+    const pair = hasMtk ? "Snapdragon / MediaTek Dual" : "Snapdragon / Exynos Dual";
+    return {
+      vendor: `${pair} Guarded`,
+      chipClass: hasMtk ? "dual" : "exynos",
+      engineMode: "Auto SoC Guard · CPU HDR+ Finish (kCpu)",
+      stabilityNote: "GCamAuxSocGuard auto-detects SoC at launch: disables Darwinn TPU/OpenCL prewarm everywhere, plus GPU sampled/Shasta ZSL guards on MediaTek/Exynos variants."
+    };
+  }
+  if (hasMtk) {
+    return {
+      vendor: "MediaTek Guarded",
+      chipClass: "mtk",
+      engineMode: "CPU HDR+ Finish · OpenCL & Shasta OFF",
+      stabilityNote: "MediaTek Dimensity/Helio guard forces kCpu HDR+ finish, CPU warp (acat_cpu_warp), and disables Mali/Immortalis OpenCL prewarm, SpatialRGB, Darwinn TPU & Shasta ZSL."
+    };
+  }
+  if (hasExynos) {
+    return {
+      vendor: "Exynos Guarded",
+      chipClass: "exynos",
+      engineMode: "CPU HDR+ Finish · Xclipse/Mali Guarded",
+      stabilityNote: "Exynos guard forces kCpu HDR+ finish, CPU warp, disables Hexagon DSP/Darwinn TPU flags, OpenCL kernel prewarm, SpatialRGB & Shasta ZSL HAL deadlocks."
+    };
+  }
+  if (hasSd) {
+    const lowRam = phone.tier === "lite";
+    return {
+      vendor: lowRam ? "Snapdragon Low-RAM Guard" : "Snapdragon Guarded",
+      chipClass: "sd",
+      engineMode: lowRam ? "CPU HDR+ Finish · Low-RAM ZSL Guard" : "CPU HDR+ Finish · TPU/GXP Blocked",
+      stabilityNote: lowRam
+        ? "Budget Snapdragon profile enforces CPU finish, disables Darwinn TPU/Walnut/OpenCL prewarm, and activates <=4.5GB RAM Shasta/GPU buffer guard."
+        : "Snapdragon profile enforces CPU HDR+ finish (kCpu), blocks all EdgeTPU/Darwinn/GXP/Walnut/Almond Tensor delegates & OpenCL prewarm while keeping Sabre & 50MP."
+    };
+  }
+  return {
+    vendor: "Universal CPU Guard",
+    chipClass: "mtk",
+    engineMode: "CPU HDR+ Finish · Safe Non-Pixel",
+    stabilityNote: "Safe CPU-only HDR+ finish & warp fallback with all EdgeTPU, Darwinn, OpenCL, and Shasta ZSL crash paths disabled."
+  };
+};
+
+window.getPhoneImageSrc = function (phone) {
+  if (!phone || phone.id === "custom-device") return null;
+  return `assets/phones/${phone.id}.webp`;
+};

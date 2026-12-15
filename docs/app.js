@@ -23,13 +23,14 @@
   const quickModels = document.getElementById("quickModels");
   const customPanel = document.getElementById("customPanel");
 
-  const phoneFrame = document.getElementById("phoneFrame");
-  const phoneCutout = document.getElementById("phoneCutout");
-  const simScreenImg = document.getElementById("simScreenImg");
-  const simOsTime = document.getElementById("simOsTime");
+  const phoneShowcase = document.getElementById("phoneShowcase");
+  const devicePhotoImg = document.getElementById("devicePhotoImg");
+  const deviceFallbackSvg = document.getElementById("deviceFallbackSvg");
   const simPhoneTitle = document.getElementById("simPhoneTitle");
   const simCompatDot = document.getElementById("simCompatDot");
   const simDeviceSub = document.getElementById("simDeviceSub");
+  const socEngineText = document.getElementById("socEngineText");
+  const socStabilityNote = document.getElementById("socStabilityNote");
 
   const specCardHeading = document.getElementById("specCardHeading");
   const specCardCode = document.getElementById("specCardCode");
@@ -37,6 +38,7 @@
   const specRam = document.getElementById("specRam");
   const specOs = document.getElementById("specOs");
   const specAbi = document.getElementById("specAbi");
+  const specSocBackend = document.getElementById("specSocBackend");
   const specCam2 = document.getElementById("specCam2");
   const specSensors = document.getElementById("specSensors");
 
@@ -353,6 +355,7 @@
   document.getElementById("applyCustomBtn").addEventListener("click", () => {
     const brand = document.getElementById("customBrand").value.trim() || "Android";
     const model = document.getElementById("customModel").value.trim() || "Custom Device";
+    const socSel = document.getElementById("customSoc").value;
     const tier = document.getElementById("customRam").value;
     const isUnsupported = tier === "unsupported";
     const ramMap = {
@@ -365,86 +368,79 @@
       id: "custom-device",
       brand,
       name: model,
-      modelCode: "User Custom Profile",
-      soc: tier === "pro" ? "Flagship arm64-v8a SoC" : tier === "balanced" ? "Mid-Range arm64-v8a SoC" : tier === "lite" ? "Entry 64-bit arm64-v8a SoC" : "32-bit armeabi-v7a Go SoC",
+      modelCode: "Custom Profile",
+      soc: isUnsupported ? `${socSel} (32-bit Binder OS)` : socSel,
       ram: ramMap[tier],
       os: isUnsupported ? "Android Go / 32-bit Binder OS" : "Android 11 – 16+ (64-bit)",
       abi: isUnsupported ? "armeabi-v7a ONLY" : "arm64-v8a (64-bit)",
       camera2: isUnsupported ? "LEGACY / LIMITED" : "Camera2 FULL / LEVEL_3",
       cameras: "Main Multi-Lens + Front Camera (Dynamic Camera2 Probing)",
       tier,
-      cutout: tier === "lite" || isUnsupported ? "notch" : "center-punch",
-      edgeStyle: tier === "pro" ? "curved" : "flat",
       osTag: brand,
       reason: isUnsupported
         ? "32-bit armeabi-v7a Android OS cannot install Pixel Camera 11.3 (64-bit arm64-v8a native libraries only)."
-        : `Matched via your device tier (${ramMap[tier]}) to Pixel Camera Pro ${tier.toUpperCase()} Edition.`
+        : `Matched for ${socSel} (${ramMap[tier]}) to Pixel Camera Pro ${tier.toUpperCase()} Edition with GCamAuxSocGuard enabled.`
     };
     selectPhone(customPhone, true);
   });
 
-  // 8. Select Phone & Animate Hardware Dummy Screen + Specs + Recommendation
+  // 8. Select Phone & Animate Real Product Render + SoC Compatibility + Recommendation
   function triggerPhoneAnimation() {
-    phoneFrame.classList.remove("swap-anim");
-    void phoneFrame.offsetWidth; // force reflow so CSS boot animation replays cleanly
-    phoneFrame.classList.add("swap-anim");
+    phoneShowcase.classList.remove("swap-anim");
+    void phoneShowcase.offsetWidth;
+    phoneShowcase.classList.add("swap-anim");
   }
 
-  function setPreviewScreen(src, modeButton) {
-    simScreenImg.src = src;
-    document.querySelectorAll(".sim-mode-btn").forEach((b) => {
-      b.classList.toggle("active", b === modeButton || b.getAttribute("data-screen") === src);
-    });
-  }
-
-  document.querySelectorAll(".sim-mode-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setPreviewScreen(btn.getAttribute("data-screen"), btn);
-    });
+  devicePhotoImg.addEventListener("error", () => {
+    devicePhotoImg.hidden = true;
+    deviceFallbackSvg.hidden = false;
   });
 
   function selectPhone(phone, animate = true) {
     currentPhone = phone;
     selectedTierId = phone.tier === "unsupported" ? "lite" : phone.tier;
 
-    // Hardware bezel style & cutout morphing
-    phoneFrame.classList.remove("curved", "bezel-full", "gaming", "flat");
-    if (phone.cutout === "bezel-full") {
-      phoneFrame.classList.add("bezel-full");
-    }
-    if (phone.edgeStyle === "curved") {
-      phoneFrame.classList.add("curved");
-    } else if (phone.edgeStyle === "gaming") {
-      phoneFrame.classList.add("gaming");
-    }
-    phoneCutout.setAttribute("data-type", phone.cutout || "center-punch");
-
-    // Live dummy screen overlay
-    simOsTime.textContent = `9:41 · ${phone.osTag || phone.brand}`;
-    simPhoneTitle.textContent = phone.name;
-
     const isBlocked = phone.tier === "unsupported";
-    simCompatDot.textContent = isBlocked ? "32-bit OS" : `${selectedTierId.toUpperCase()} Ready`;
-    simCompatDot.classList.toggle("bad", isBlocked);
+    const socProf = typeof window.getSocProfile === "function" ? window.getSocProfile(phone) : {
+      vendor: isBlocked ? "32-bit Blocked" : "SoC Guarded",
+      chipClass: isBlocked ? "unsupported" : "sd",
+      engineMode: "CPU HDR+ Finish",
+      stabilityNote: ""
+    };
+    const imgSrc = typeof window.getPhoneImageSrc === "function" ? window.getPhoneImageSrc(phone) : null;
+
+    if (imgSrc) {
+      deviceFallbackSvg.hidden = true;
+      devicePhotoImg.hidden = false;
+      devicePhotoImg.src = imgSrc;
+      devicePhotoImg.alt = `${phone.name} official front and back photo`;
+    } else {
+      devicePhotoImg.hidden = true;
+      deviceFallbackSvg.hidden = false;
+    }
+
+    simPhoneTitle.textContent = phone.name;
+    simCompatDot.textContent = socProf.vendor;
+    simCompatDot.className = `soc-chip ${socProf.chipClass}`;
 
     const buildForScreen = BUILDS[selectedTierId];
     simDeviceSub.textContent = isBlocked
       ? `${phone.modelCode} · Requires 64-bit arm64-v8a`
       : `${phone.modelCode} · ${buildForScreen.shortName} · ${buildForScreen.sizeLabel}`;
 
-    if (buildForScreen && buildForScreen.previewScreen) {
-      setPreviewScreen(buildForScreen.previewScreen, null);
-    }
+    socEngineText.textContent = socProf.engineMode;
+    socStabilityNote.textContent = socProf.stabilityNote;
 
     if (animate) triggerPhoneAnimation();
 
-    // Update Device Details Card directly underneath dummy screen
+    // Update Device Details Card directly underneath showcase
     specCardHeading.textContent = phone.name;
     specCardCode.textContent = phone.modelCode;
     specSoc.textContent = phone.soc;
     specRam.textContent = phone.ram;
     specOs.textContent = phone.os;
     specAbi.textContent = phone.abi;
+    specSocBackend.textContent = `${socProf.vendor} — ${socProf.engineMode}`;
     specCam2.textContent = phone.camera2;
     specSensors.textContent = phone.cameras;
 
@@ -494,10 +490,6 @@
     listTrimmed.innerHTML = build.trimmed.map((item) => `<li>${escapeHtml(item)}</li>`).join("");
     metaSha.textContent = build.sha256;
     metaVerifiedNote.textContent = build.verifiedNote;
-
-    if (build.previewScreen) {
-      setPreviewScreen(build.previewScreen, null);
-    }
 
     if (isBlocked) {
       openDownloadBtn.disabled = true;
@@ -570,20 +562,10 @@
 
     modalRealDownloadLink.href = build.url;
     modalRealDownloadLink.setAttribute("download", build.filename);
-    modalDownloadStatus.textContent = `Download ready (${build.sizeLabel}) — click Download APK Now if it didn't start automatically.`;
+    modalDownloadStatus.textContent = `Build ready (${build.sizeLabel}) — review full APK details below, then click "Download APK Now".`;
 
     dlModal.classList.add("open");
     dlModal.setAttribute("aria-hidden", "false");
-
-    // Initiate clean file download without navigating away from details
-    const iframe = document.createElement("a");
-    iframe.href = build.url;
-    iframe.download = build.filename;
-    iframe.rel = "noopener noreferrer";
-    iframe.style.display = "none";
-    document.body.appendChild(iframe);
-    iframe.click();
-    setTimeout(() => iframe.remove(), 500);
   }
 
   openDownloadBtn.addEventListener("click", openDownloadModal);

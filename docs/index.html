@@ -129,63 +129,85 @@
             <input type="text" id="customModel" value="Custom Android 11+ Device" placeholder="Model name" />
           </div>
           <div class="field">
-            <label for="customRam">RAM &amp; SoC Class</label>
-            <select id="customRam">
-              <option value="pro">Flagship (8–16GB RAM · SD 8 / Dimensity 8300–9400)</option>
-              <option value="balanced" selected>Mid-Range (6–8GB RAM · SD 6–7 / Dimensity 7000)</option>
-              <option value="lite">Budget 64-bit (4GB RAM / 64GB Storage · Android 11+)</option>
-              <option value="unsupported">32-bit OS Only (armeabi-v7a / Android Go 2–3GB)</option>
+            <label for="customSoc">Processor (SoC)</label>
+            <select id="customSoc">
+              <option value="Snapdragon" selected>Qualcomm Snapdragon</option>
+              <option value="MediaTek Dimensity / Helio">MediaTek Dimensity / Helio</option>
+              <option value="Samsung Exynos">Samsung Exynos</option>
+              <option value="Google Tensor">Google Tensor</option>
+              <option value="Other 64-bit SoC">Other / UNISOC / Kirin</option>
             </select>
           </div>
           <div class="field">
+            <label for="customRam">RAM &amp; Class</label>
+            <select id="customRam">
+              <option value="pro">Flagship (8–16GB RAM)</option>
+              <option value="balanced" selected>Mid-Range (6–8GB RAM)</option>
+              <option value="lite">Budget 64-bit (4GB RAM / 64GB)</option>
+              <option value="unsupported">32-bit OS Only (armeabi-v7a)</option>
+            </select>
+          </div>
+          <div class="field custom-submit-col">
             <button type="button" class="btn dark wide" id="applyCustomBtn">
-              <span class="btn-l">Preview Device</span>
+              <span class="btn-l">Match APK</span>
               <span class="btn-a" aria-hidden="true">→</span>
             </button>
           </div>
         </div>
       </div>
 
-      <!-- Main Stage: Left Animated Dummy Screen + Specs | Right APK Recommendation & Full Details -->
+      <!-- Main Stage: Left Real Official Phone Render + Specs | Right APK Recommendation & Full Details -->
       <div class="device-stage">
         <div class="phone-column">
-          <div class="phone-wrapper">
-            <div class="phone curved" id="phoneFrame" aria-live="polite">
-              <div class="phone-screen">
-                <div class="scan-beam" aria-hidden="true"></div>
-                <div class="cutout" id="phoneCutout" data-type="center-punch"></div>
-
-                <img class="sim-screen-img" id="simScreenImg" src="assets/screen-pro.jpg" alt="Pixel Camera Pro running on phone preview" />
-
-                <div class="sim-statusbar">
-                  <span id="simOsTime">9:41 · OriginOS</span>
-                  <span id="simNetState">5G · HDR+ · 100%</span>
-                </div>
-
-                <div class="sim-overlay-top">
-                  <div class="sim-device-title">
-                    <span id="simPhoneTitle">Vivo X90 Pro</span>
-                    <span class="sim-status-dot" id="simCompatDot">Pro Ready</span>
-                  </div>
-                  <div class="sim-device-sub" id="simDeviceSub">V2219 · arm64-v8a · Pro (438.05 MiB)</div>
-                </div>
-
-                <div class="sim-focus-ring" aria-hidden="true"></div>
-
-                <div class="sim-bottom-controls">
-                  <div class="sim-mode-bar" role="tablist" aria-label="Camera preview mode">
-                    <button type="button" class="sim-mode-btn" data-screen="assets/screen-photo.jpg">Photo</button>
-                    <button type="button" class="sim-mode-btn" data-screen="assets/screen-portrait.jpg">Portrait</button>
-                    <button type="button" class="sim-mode-btn active" data-screen="assets/screen-pro.jpg">Pro 50MP</button>
-                    <button type="button" class="sim-mode-btn" data-screen="assets/screen-night.jpg">Night 40s</button>
-                    <button type="button" class="sim-mode-btn" data-screen="assets/screen-video.jpg">Video</button>
-                  </div>
-                </div>
+          <div class="phone-showcase" id="phoneShowcase" aria-live="polite">
+            <div class="showcase-head">
+              <div>
+                <div class="showcase-title" id="simPhoneTitle">Vivo X90 Pro</div>
+                <div class="showcase-sub" id="simDeviceSub">V2219 · arm64-v8a · Pro (438.04 MiB)</div>
               </div>
+              <span class="soc-chip mtk" id="simCompatDot">MediaTek Guarded</span>
+            </div>
+
+            <div class="phone-render-stage">
+              <div class="scan-beam" aria-hidden="true"></div>
+              <img
+                id="devicePhotoImg"
+                class="phone-render-img"
+                src="assets/phones/vivo-x90-pro.webp"
+                alt="Vivo X90 Pro official front and back phone view"
+              />
+              <div id="deviceFallbackSvg" class="phone-fallback-svg" hidden aria-hidden="true">
+                <svg viewBox="0 0 280 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="24" y="18" width="108" height="224" rx="20" fill="#18181b" stroke="#3f3f46" stroke-width="3"/>
+                  <circle cx="54" cy="48" r="10" fill="#09090b" stroke="#71717a" stroke-width="2"/>
+                  <circle cx="82" cy="48" r="10" fill="#09090b" stroke="#71717a" stroke-width="2"/>
+                  <circle cx="54" cy="76" r="9" fill="#09090b" stroke="#71717a" stroke-width="2"/>
+                  <circle cx="82" cy="76" r="4" fill="#fde68a"/>
+                  <rect x="148" y="18" width="108" height="224" rx="20" fill="#09090b" stroke="#27272a" stroke-width="3"/>
+                  <rect x="155" y="25" width="94" height="210" rx="14" fill="url(#customGrad)"/>
+                  <circle cx="202" cy="36" r="3.5" fill="#09090b"/>
+                  <defs>
+                    <linearGradient id="customGrad" x1="155" y1="25" x2="249" y2="235" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#38bdf8" stop-opacity="0.35"/>
+                      <stop offset="0.55" stop-color="#18181b"/>
+                      <stop offset="1" stop-color="#10b981" stop-opacity="0.28"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+              </div>
+              <div class="phone-stage-shadow" aria-hidden="true"></div>
+            </div>
+
+            <div class="soc-guard-bar">
+              <div class="soc-guard-top">
+                <span class="soc-guard-dot" aria-hidden="true"></span>
+                <strong id="socEngineText">CPU HDR+ Finish · OpenCL &amp; Shasta OFF</strong>
+              </div>
+              <p class="soc-guard-note" id="socStabilityNote"></p>
             </div>
           </div>
 
-          <!-- Phone Hardware Details Card (Directly Beneath Dummy Phone Screen) -->
+          <!-- Phone Hardware Details Card (Directly Beneath Phone Photo) -->
           <div class="device-specs" id="deviceSpecsCard">
             <div class="spec-header">
               <h3 id="specCardHeading">Vivo X90 Pro</h3>
@@ -207,6 +229,10 @@
               <div class="spec-item">
                 <div class="spec-k">CPU ABI</div>
                 <div class="spec-v" id="specAbi">—</div>
+              </div>
+              <div class="spec-item full">
+                <div class="spec-k">SoC Crash-Guard Runtime</div>
+                <div class="spec-v" id="specSocBackend">—</div>
               </div>
               <div class="spec-item full">
                 <div class="spec-k">Camera2 Profile</div>
@@ -234,10 +260,10 @@
           <div>
             <div class="spec-k" style="margin-bottom:8px;">Switch or Compare APK Tier for This Device</div>
             <div class="rec-tier-switch" id="tierSwitchRow">
-              <button type="button" class="tier-tab active" data-tier="pro">Pro · 438 MiB</button>
-              <button type="button" class="tier-tab" data-tier="balanced">Balanced · 367 MiB</button>
-              <button type="button" class="tier-tab" data-tier="lite">Lite · 262 MiB</button>
-              <button type="button" class="tier-tab" data-tier="universal">Universal · 789 MiB</button>
+              <button type="button" class="tier-tab active" data-tier="pro">Pro · 438.04 MiB</button>
+              <button type="button" class="tier-tab" data-tier="balanced">Balanced · 367.38 MiB</button>
+              <button type="button" class="tier-tab" data-tier="lite">Lite · 264.23 MiB</button>
+              <button type="button" class="tier-tab" data-tier="universal">Universal · 788.94 MiB</button>
             </div>
           </div>
 
@@ -275,7 +301,7 @@
           <div class="rec-actions">
             <p class="verified-note" id="metaVerifiedNote"></p>
             <button type="button" class="btn dark" id="openDownloadBtn" style="height:52px;">
-              <span class="btn-l" id="downloadBtnLabel">Download Pro APK (438.05 MiB)</span>
+              <span class="btn-l" id="downloadBtnLabel">Download Pro APK (438.04 MiB)</span>
               <span class="btn-a" style="width:52px;" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
               </span>
@@ -303,12 +329,12 @@
           <div class="stat">
             <b>4</b>
             <span>Tiered Builds</span>
-            <small>262 MiB Lite to 789 MiB Universal</small>
+            <small>264 MiB Lite to 789 MiB Universal</small>
           </div>
           <div class="stat">
-            <b>50×</b>
-            <span>Zoom Pipeline</span>
-            <small>0.6× UW + clamped crop HDR+</small>
+            <b>3 SoCs</b>
+            <span>Crash-Guarded</span>
+            <small>MediaTek · Snapdragon · Exynos</small>
           </div>
           <div class="stat">
             <b>11–16+</b>
@@ -326,7 +352,7 @@
       <h2 class="display">Choose your tier</h2>
 
       <div class="service-row" data-r="line">
-        <h3>Pro (438.05 MiB)</h3>
+        <h3>Pro (438.04 MiB)</h3>
         <div class="service-right">
           <p>For flagship <code>arm64-v8a</code> devices (8GB–16GB+ RAM). Keeps Face Unblur, Action Pan, Top Shot, SmartZoom &amp; Audio Speech Enhancer while stripping unusable 210 MiB Pixel EdgeTPU Add Me weights.</p>
           <a href="#finder" class="ul-link tier-jump" data-jump-tier="pro">inspect Pro build</a>
@@ -342,17 +368,17 @@
       </div>
 
       <div class="service-row" data-r="line">
-        <h3>Lite (261.95 MiB)</h3>
+        <h3>Lite (264.23 MiB)</h3>
         <div class="service-right">
-          <p>Only 1/3rd the original file size for 64-bit budget phones &amp; low storage. Retains <code>libgcastartup.so</code>, HDR+/Night Sight 40s, 50× zoom, Selfie HD &amp; custom GLES Portrait bokeh.</p>
+          <p>Only 1/3rd the original file size for 64-bit budget phones &amp; low storage. Retains <code>libgcastartup.so</code>, <code>camera_vkp</code> startup assets, HDR+/Night Sight 40s, 50× zoom, Selfie HD &amp; CPU <code>GCamAuxBokeh</code> blur.</p>
           <a href="#finder" class="ul-link tier-jump" data-jump-tier="lite">inspect Lite build</a>
         </div>
       </div>
 
       <div class="service-row" data-r="line">
-        <h3>Universal (788.95 MiB)</h3>
+        <h3>Universal (788.94 MiB)</h3>
         <div class="service-right">
-          <p>Untouched complete standalone archive containing all 18 Play feature splits &amp; 23 uncompressed native libraries. Previously live-verified on physical Android hardware.</p>
+          <p>Complete standalone archive containing all 18 Play feature splits &amp; 23 uncompressed native libraries, now updated with <code>GCamAuxSocGuard</code> runtime protection across MediaTek, Exynos &amp; Snapdragon.</p>
           <a href="#finder" class="ul-link tier-jump" data-jump-tier="universal">inspect Universal build</a>
         </div>
       </div>
@@ -414,11 +440,15 @@
       <div class="faq-list">
         <details open>
           <summary>Why is there no 32-bit (armeabi-v7a) APK for budget phones?<span class="faq-icon" aria-hidden="true">+</span></summary>
-          <p class="faq-body">Google Pixel Camera 11.3 (<code>com.google.android.GoogleCamera</code>) is compiled strictly for 64-bit <code>arm64-v8a</code> native engines (<code>libgcastartup.so</code>, <code>libcyclops.so</code>, <code>liblightcycle.so</code>). Most budget Android 11+ phones already run 64-bit <code>arm64-v8a</code> OS and work cleanly with our slimmed <strong>Lite</strong> (<code>261.95 MiB</code>) build; only phones running a 32-bit-only OS fail to install.</p>
+          <p class="faq-body">Google Pixel Camera 11.3 (<code>com.google.android.GoogleCamera</code>) is compiled strictly for 64-bit <code>arm64-v8a</code> native engines (<code>libgcastartup.so</code>, <code>libcyclops.so</code>, <code>liblightcycle.so</code>). Most budget Android 11+ phones already run 64-bit <code>arm64-v8a</code> OS and work cleanly with our slimmed <strong>Lite</strong> (<code>264.23 MiB</code>) build; only phones running a 32-bit-only OS fail to install.</p>
+        </details>
+        <details>
+          <summary>How does GCamAuxSocGuard prevent MediaTek, Exynos &amp; Snapdragon crashes?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body">At startup, <code>GCamAuxSocGuard</code> reads <code>Build.SOC_MANUFACTURER</code> / <code>ro.board.platform</code> and bundled split availability. On <strong>MediaTek</strong> (Dimensity/Helio) and <strong>Samsung Exynos</strong>, it forces CPU HDR+ Finish (<code>kCpu</code>), CPU alignment warp (<code>acat_cpu_warp</code>), and disables Mali/Immortalis/Xclipse OpenCL kernel prewarm, <code>gpu_sampled_image</code>, <code>spatial_rgb_enabled</code>, and <code>shasta_zsl</code> deadlocks. On <strong>Snapdragon</strong>, it blocks EdgeTPU/Darwinn/GXP delegates and engages extra GPU/ZSL memory guards on 4GB RAM devices, while gating omitted packs cleanly in <strong>Balanced</strong> &amp; <strong>Lite</strong>.</p>
         </details>
         <details>
           <summary>What is the difference between Pro, Balanced, Lite, and Universal?<span class="faq-icon" aria-hidden="true">+</span></summary>
-          <p class="faq-body"><strong>Universal</strong> (<code>788.95 MiB</code>) includes all 18 Play splits untouched and uncompressed. <strong>Pro</strong> (<code>438.05 MiB</code>) removes the EdgeTPU-blocked Add Me (<code>210 MiB</code>), Guided Frame (<code>32 MiB</code>), Pixel Fold animations, and compresses <code>.so</code> libraries. <strong>Balanced</strong> (<code>367.38 MiB</code>) targets mid-rangers by keeping full Pixel Portrait &amp; HDR+ engines while trimming optional audio/motion TPU packs. <strong>Lite</strong> (<code>261.95 MiB</code>) also removes heavy Pixel Portrait matting (<code>103 MiB</code>), relying on our custom <code>GCamAuxBokeh</code> / <code>AMBER</code> shader blur.</p>
+          <p class="faq-body"><strong>Universal</strong> (<code>788.94 MiB</code>) includes all 18 Play splits untouched and uncompressed. <strong>Pro</strong> (<code>438.04 MiB</code>) removes the EdgeTPU-blocked Add Me (<code>210 MiB</code>), Guided Frame (<code>32 MiB</code>), Pixel Fold animations, and compresses <code>.so</code> libraries. <strong>Balanced</strong> (<code>367.38 MiB</code>) targets mid-rangers by keeping full Pixel Portrait &amp; HDR+ engines while trimming optional audio/motion TPU packs. <strong>Lite</strong> (<code>264.23 MiB</code>) removes heavy Pixel Portrait matting (<code>103 MiB</code>) while keeping VKP startup assets and custom CPU <code>GCamAuxBokeh</code> / <code>AMBER</code> blur.</p>
         </details>
         <details>
           <summary>Does Add Me (COTTAGE) work on Samsung, Vivo, or Xiaomi?<span class="faq-icon" aria-hidden="true">+</span></summary>
@@ -464,10 +494,10 @@
         </div>
         <div>
           <h4>Downloads</h4>
-          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Pro_arm64-v8a.apk">Pro (438 MiB)</a>
-          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Balanced_arm64-v8a.apk">Balanced (367 MiB)</a>
-          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Lite_arm64-v8a.apk">Lite (262 MiB)</a>
-          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-universal/PixelCamera_11.3_Universal_Android11Plus.apk">Universal (789 MiB)</a>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Pro_arm64-v8a.apk">Pro (438.04 MiB)</a>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Balanced_arm64-v8a.apk">Balanced (367.38 MiB)</a>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Lite_arm64-v8a.apk">Lite (264.23 MiB)</a>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-universal/PixelCamera_11.3_Universal_Android11Plus.apk">Universal (788.94 MiB)</a>
         </div>
         <div>
           <h4>Releases</h4>
@@ -496,7 +526,7 @@
       <div class="modal-head">
         <div>
           <span class="tier-pill pro" id="modalBadge">PRO EDITION</span>
-          <h3 id="modalTitle" style="margin:8px 0 4px;font-size:24px;font-weight:600;letter-spacing:-0.04em;">PixelCamera_11.3_Pro_arm64-v8a.apk</h3>
+          <h3 id="modalTitle" style="margin:8px 0 4px;font-size:24px;font-weight:600;letter-spacing:-0.04em;overflow-wrap:anywhere;">PixelCamera_11.3_Pro_arm64-v8a.apk</h3>
           <p id="modalDeviceNote" style="margin:0;font-size:14px;color:var(--muted);">Recommended for Vivo X90 Pro</p>
         </div>
         <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close download details">✕</button>
@@ -538,7 +568,7 @@
 
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:6px;">
           <span id="modalDownloadStatus" style="font-size:13.5px;color:var(--emerald);font-weight:500;">Ready to download directly from GitHub Releases.</span>
-          <a id="modalRealDownloadLink" class="btn dark" href="#" download>
+          <a id="modalRealDownloadLink" class="btn dark" href="#" target="_blank" rel="noopener noreferrer" download>
             <span class="btn-l">Download APK Now</span>
             <span class="btn-a" aria-hidden="true">↓</span>
           </a>
