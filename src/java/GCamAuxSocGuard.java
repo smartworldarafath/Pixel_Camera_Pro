@@ -2,8 +2,14 @@ import android.app.ActivityManager;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
 import android.content.res.AssetManager;
+import android.graphics.ImageFormat;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
+import android.hardware.camera2.CameraMetadata;
+import android.hardware.camera2.params.StreamConfigurationMap;
 import android.os.Build;
 import android.util.Log;
+import android.util.Size;
 
 import java.io.File;
 import java.io.InputStream;
@@ -43,6 +49,13 @@ public final class GCamAuxSocGuard {
     private static volatile boolean hasMotionBlur = true;
     private static volatile boolean hasDeepRestore = true;
     private static volatile boolean hasSmartZoom = true;
+    private static volatile boolean hasMadeYouLook = true;
+    private static volatile boolean hasHotshot = true;
+
+    private static volatile boolean camera2Probed = false;
+    private static volatile boolean hasRearRawSensor = true;
+    private static volatile boolean hasManualSensor = true;
+    private static volatile boolean isLimitedHardware = false;
 
     private static final Set<String> NON_TENSOR_FALSE = unmodifiableSet(
         "camcorder.sm_use_darwinn_tpu_delegate",
@@ -122,6 +135,7 @@ public final class GCamAuxSocGuard {
     private static final Set<String> PORTRAIT_SPLIT_FLAGS = unmodifiableSet(
         "camera.gouda.matting_enabled",
         "camera.gouda.firefly_enabled",
+        "camera.gouda.firefly_cpu",
         "portrait_use_ml",
         "camera.gouda.rear_rgbpd",
         "camera.gouda.front_learned",
@@ -135,6 +149,35 @@ public final class GCamAuxSocGuard {
         "camera.gouda.pirate_enable",
         "camera.gouda.enable_edam",
         "camera.gouda.enable_lancet"
+    );
+
+    private static final Set<String> FOLD_SPLIT_FLAGS = unmodifiableSet(
+        "jupiter_enable",
+        "camera.unfold_preference",
+        "camera.debug_default_made_you_look_animation_type"
+    );
+
+    private static final Set<String> HOTSHOT_SPLIT_FLAGS = unmodifiableSet(
+        "camera.hotshot",
+        "camera.hotshot_malatao",
+        "camera.hotshot_malatao_totem",
+        "camera.hotshot_malatao_totem_non_tb",
+        "camera.hotshot_malatao_loden",
+        "camera.hotshot_cheiron"
+    );
+
+    private static final Set<String> RAW_FALLBACK_FLAGS = unmodifiableSet(
+        "camera.raw_mode",
+        "camera.enable_raw_setting",
+        "enable_camera_raw_folder_burst",
+        "camera.lobster.default",
+        "camera.crawfish_enabled"
+    );
+
+    private static final Set<String> MANUAL_SENSOR_FLAGS = unmodifiableSet(
+        "camera.ark_focus_available",
+        "camera.ark_shutter_speed_available",
+        "camera.ark_ISO_available"
     );
 
     private static final Set<String> SPEECH_SPLIT_FLAGS = unmodifiableSet(
@@ -187,21 +230,29 @@ public final class GCamAuxSocGuard {
             cachedContext = target;
             probeMemoryAndSplits(target);
             assetsChecked = true;
+            probeCamera2Capabilities(target);
             Log.i(TAG, "SocGuard vendor=" + vendorName(socVendor)
                     + " sig=" + socSignature
                     + " lowMem=" + lowMemoryDevice
                     + " openClLib=" + hasVendorOpenCl
+                    + " cam2[raw=" + hasRearRawSensor
+                    + ",manual=" + hasManualSensor
+                    + ",limited=" + isLimitedHardware + "]"
                     + " splits[portrait=" + hasPortraitModels
                     + ",speech=" + hasSpeechEnhancer
                     + ",sc=" + hasSmartCapture
                     + ",sz=" + hasSmartZoom
                     + ",blur=" + hasMotionBlur
-                    + ",dr=" + hasDeepRestore + "]");
+                    + ",dr=" + hasDeepRestore
+                    + ",fold=" + hasMadeYouLook
+                    + ",hotshot=" + hasHotshot + "]");
+        } else if (target != null && !camera2Probed) {
+            probeCamera2Capabilities(target);
         }
     }
 
     private static void ensureInit() {
-        if (!socInitialized || !assetsChecked) {
+        if (!socInitialized || !assetsChecked || !camera2Probed) {
             init(cachedContext);
         }
     }
@@ -216,7 +267,7 @@ public final class GCamAuxSocGuard {
         if (socVendor == SOC_TENSOR) {
             return false;
         }
-        return socVendor != SOC_SNAPDRAGON || lowMemoryDevice || !hasVendorOpenCl;
+        return socVendor != SOC_SNAPDRAGON || lowMemoryDevice || !hasVendorOpenCl || isLimitedHardware;
     }
 
     /**
@@ -232,6 +283,12 @@ public final class GCamAuxSocGuard {
         if (!hasPortraitModels && PORTRAIT_SPLIT_FLAGS.contains(key)) {
             return 0;
         }
+        if (!hasMadeYouLook && FOLD_SPLIT_FLAGS.contains(key)) {
+            return 0;
+        }
+        if (!hasHotshot && HOTSHOT_SPLIT_FLAGS.contains(key)) {
+            return 0;
+        }
         if (!hasSpeechEnhancer && SPEECH_SPLIT_FLAGS.contains(key)) {
             return 0;
         }
@@ -245,6 +302,12 @@ public final class GCamAuxSocGuard {
             return 0;
         }
         if (!hasDeepRestore && "camera.face_db".equals(key)) {
+            return 0;
+        }
+        if (!hasRearRawSensor && RAW_FALLBACK_FLAGS.contains(key)) {
+            return 0;
+        }
+        if ((!hasManualSensor || isLimitedHardware) && MANUAL_SENSOR_FLAGS.contains(key)) {
             return 0;
         }
 
@@ -289,18 +352,26 @@ public final class GCamAuxSocGuard {
                 "comet", "tegu", "frankel", "mustang", "blazer", "rango"))) {
             socVendor = SOC_TENSOR;
         } else if (containsAny(combined, "mediatek", "mtk", "dimensity", "helio",
-                "mt6", "mt8", "merlin", "lancelot", "begonia", "rosemary", "cannong")
+                "mt6", "mt67", "mt68", "mt69", "mt8", "k68", "k69",
+                "merlin", "lancelot", "begonia", "rosemary", "cannong")
                 || !mtkPlat.isEmpty()
                 || startsWordPrefix(plat.toLowerCase(Locale.ROOT), "k6")
                 || startsWordPrefix(hw.toLowerCase(Locale.ROOT), "mt")) {
             socVendor = SOC_MEDIATEK;
-        } else if (containsAny(combined, "exynos", "s5e", "samsungexynos", "erd")
+        } else if (containsAny(combined, "exynos", "s5e", "samsungexynos", "erd",
+                "exynos9825", "exynos990", "exynos2100", "exynos2200", "exynos2400", "exynos2500",
+                "exynos1280", "exynos1380", "exynos1480", "exynos1580",
+                "s5e8825", "s5e8835", "s5e8845", "s5e8855", "s5e9925", "s5e9945",
+                "universal9825", "universal990", "universal2100")
                 || (manuf.toLowerCase(Locale.ROOT).contains("samsung")
                 && containsAny(combined, "universal", "exynos"))) {
             socVendor = SOC_EXYNOS;
         } else if (containsAny(combined, "qti", "qualcomm", "qcom", "snapdragon",
                 "msm", "sdm", "sm4", "sm6", "sm7", "sm8",
-                "lahaina", "taro", "cape", "kalama", "pineapple", "sun", "cliffs",
+                "sm6150", "sm7125", "sm7150", "sm7225", "sm7250", "sm7325", "sm7450", "sm7475", "sm7550", "sm7635",
+                "sm8250", "sm8350", "sm8450", "sm8475", "sm8550", "sm8650", "sm8750",
+                "lahaina", "taro", "cape", "kalama", "pineapple", "sun", "cliffs", "pakala",
+                "yupik", "ukee", "blair", "parrot", "ravelin", "lanai", "pine",
                 "crow", "kodiak", "holi", "bengal", "khaje", "trinket", "atoll",
                 "kona", "lito", "lagoon", "waipio", "garnet", "parakeet", "pitti",
                 "matrix", "volcano")) {
@@ -343,7 +414,139 @@ public final class GCamAuxSocGuard {
             hasDeepRestore = assetExists(am, "deeprestore_face_float32_512x512_v13_rc2_float-graph-custom_op_p23.tflite.uncompressed");
             hasSmartZoom = libExists(ctx, "libsaliency_predictor_jni.so")
                     || libExists(ctx, "libsegmentation_predictor_jni.so");
+            hasMadeYouLook = assetExists(am, "GS100_Chicken_LayerBG_v12.json")
+                    || assetExists(am, "GS200_Fish_LayerBG_v17.json");
+            hasHotshot = libExists(ctx, "libhotshot_object_detector_jni.so")
+                    || libExists(ctx, "libhotshot_jni.so");
         } catch (Throwable ignored) {}
+    }
+
+    private static void probeCamera2Capabilities(Context ctx) {
+        if (ctx == null || camera2Probed) {
+            return;
+        }
+        try {
+            CameraManager cm = (CameraManager) ctx.getSystemService(Context.CAMERA_SERVICE);
+            if (cm == null) {
+                return;
+            }
+            String[] ids = cm.getCameraIdList();
+            if (ids == null || ids.length == 0) {
+                return;
+            }
+            String rearId = null;
+            for (String id : ids) {
+                if ("0".equals(id)) {
+                    rearId = id;
+                    break;
+                }
+            }
+            if (rearId == null) {
+                for (String id : ids) {
+                    CameraCharacteristics cc = cm.getCameraCharacteristics(id);
+                    Integer facing = cc.get(CameraCharacteristics.LENS_FACING);
+                    if (facing != null && facing == CameraMetadata.LENS_FACING_BACK) {
+                        rearId = id;
+                        break;
+                    }
+                }
+            }
+            if (rearId == null) {
+                rearId = ids[0];
+            }
+            CameraCharacteristics cc = cm.getCameraCharacteristics(rearId);
+            evaluateRearCharacteristics(cc);
+            camera2Probed = true;
+        } catch (Throwable ignored) {}
+    }
+
+    /** Evaluates rear main CameraCharacteristics for RAW, MANUAL_SENSOR, and LIMITED/LEGACY flags. */
+    static void evaluateRearCharacteristics(CameraCharacteristics cc) {
+        if (cc == null) {
+            return;
+        }
+        Integer hwLevel = cc.get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL);
+        if (hwLevel != null) {
+            isLimitedHardware = (hwLevel == CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL_LIMITED
+                    || hwLevel == CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL_LEGACY);
+        }
+
+        int[] caps = cc.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES);
+        boolean rawCap = false;
+        boolean manualCap = false;
+        if (caps != null) {
+            for (int c : caps) {
+                if (c == CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_RAW) {
+                    rawCap = true;
+                } else if (c == CameraMetadata.REQUEST_AVAILABLE_CAPABILITIES_MANUAL_SENSOR) {
+                    manualCap = true;
+                }
+            }
+        }
+        boolean rawSizesOk = false;
+        if (rawCap) {
+            StreamConfigurationMap map = cc.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
+            Size[] rawSizes = map != null ? map.getOutputSizes(ImageFormat.RAW_SENSOR) : null;
+            rawSizesOk = (rawSizes != null && rawSizes.length > 0);
+        }
+        hasRearRawSensor = rawCap && rawSizesOk;
+        hasManualSensor = manualCap;
+    }
+
+    /**
+     * Filters unsafe hidden/physical camera IDs (LEGACY, monochrome/NIR depth, <=2MP macro,
+     * and non-FULL vendor logical IDs on Samsung/Oppo/OnePlus/Realme).
+     */
+    public static boolean isAuxCameraSafe(CameraCharacteristics cc, String camId, boolean inOfficialList) {
+        if (inOfficialList) {
+            return true;
+        }
+        if (cc == null) {
+            return false;
+        }
+        try {
+            Integer hwLevel = cc.get(CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL);
+            if (hwLevel != null && hwLevel == CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL_LEGACY) {
+                return false;
+            }
+            Integer cfa = cc.get(CameraCharacteristics.SENSOR_INFO_COLOR_FILTER_ARRANGEMENT);
+            if (cfa != null && (cfa == 5 || cfa == 6)) {
+                return false;
+            }
+            StreamConfigurationMap map = cc.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP);
+            Size[] jpegSizes = map != null ? map.getOutputSizes(ImageFormat.JPEG) : null;
+            long maxArea = 0L;
+            if (jpegSizes != null) {
+                for (Size sz : jpegSizes) {
+                    if (sz != null) {
+                        long area = (long) sz.getWidth() * (long) sz.getHeight();
+                        if (area > maxArea) {
+                            maxArea = area;
+                        }
+                    }
+                }
+            }
+            if (maxArea < 3_500_000L) {
+                return false;
+            }
+            String manuf = Build.MANUFACTURER != null ? Build.MANUFACTURER.toLowerCase(Locale.ROOT) : "";
+            if (containsAny(manuf, "samsung", "oppo", "oneplus", "realme") && camId != null) {
+                try {
+                    int idNum = Integer.parseInt(camId.trim());
+                    if (idNum >= 5) {
+                        boolean fullOrL3 = hwLevel != null
+                                && (hwLevel == CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL_FULL
+                                || hwLevel == CameraCharacteristics.INFO_SUPPORTED_HARDWARE_LEVEL_3);
+                        if (!fullOrL3) {
+                            return false;
+                        }
+                    }
+                } catch (NumberFormatException ignored) {}
+            }
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
     }
 
     private static Context resolveCurrentApplication() {

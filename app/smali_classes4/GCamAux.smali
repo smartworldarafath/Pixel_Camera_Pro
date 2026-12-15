@@ -369,6 +369,14 @@
 
     move-result-object v5
 
+    const/4 v6, 0x0
+
+    invoke-static {v5, v4, v6}, LGCamAuxSocGuard;->isAuxCameraSafe(Landroid/hardware/camera2/CameraCharacteristics;Ljava/lang/String;Z)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_7
+
     invoke-static {v5}, LGCamAux;->computeLensKey(Landroid/hardware/camera2/CameraCharacteristics;)I
 
     move-result v5

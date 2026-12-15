@@ -3,13 +3,16 @@
   const PHONES = window.ANDROID_PHONES || [];
 
   let activeBrand = "All";
+  let activeSeries = "All";
   let currentPhone = PHONES.find((p) => p.id === "vivo-x90-pro") || PHONES[0];
   let selectedTierId = currentPhone ? currentPhone.tier : "pro";
   let customModeOpen = false;
   let focusedDropIdx = -1;
   let currentMatches = [];
+  let starToastTimer = null;
 
   // DOM refs
+  const scrollProgress = document.getElementById("scrollProgress");
   const nav = document.getElementById("siteNav");
   const menuToggle = document.getElementById("menuToggle");
   const menuOverlay = document.getElementById("menuOverlay");
@@ -20,10 +23,14 @@
   const searchClear = document.getElementById("searchClear");
   const searchDropdown = document.getElementById("searchDropdown");
   const brandPills = document.getElementById("brandPills");
+  const seriesPills = document.getElementById("seriesPills");
   const quickModels = document.getElementById("quickModels");
   const customPanel = document.getElementById("customPanel");
 
   const phoneShowcase = document.getElementById("phoneShowcase");
+  const phoneRenderStage = phoneShowcase ? phoneShowcase.querySelector(".phone-render-stage") : null;
+  const deviceSpecsCard = document.getElementById("deviceSpecsCard");
+  const recPanel = document.getElementById("recPanel");
   const devicePhotoImg = document.getElementById("devicePhotoImg");
   const deviceFallbackSvg = document.getElementById("deviceFallbackSvg");
   const simPhoneTitle = document.getElementById("simPhoneTitle");
@@ -45,8 +52,16 @@
   const recTierPill = document.getElementById("recTierPill");
   const recApkTitle = document.getElementById("recApkTitle");
   const recReason = document.getElementById("recReason");
+  const bestMatchHeadline = document.getElementById("bestMatchHeadline");
+  const bestMatchBadges = document.getElementById("bestMatchBadges");
   const tierSwitchRow = document.getElementById("tierSwitchRow");
   const unsupportedWarn = document.getElementById("unsupportedWarn");
+
+  const starToast = document.getElementById("starToast");
+  const starToastTitle = document.getElementById("starToastTitle");
+  const starToastText = document.getElementById("starToastText");
+  const starToastClose = document.getElementById("starToastClose");
+  const starToastProgress = document.getElementById("starToastProgress");
 
   const metaSize = document.getElementById("metaSize");
   const metaAbi = document.getElementById("metaAbi");
@@ -101,6 +116,10 @@
   function updateNavAndHero() {
     const scrollY = window.scrollY || 0;
     nav.setAttribute("data-solid", scrollY > 40 ? "true" : "false");
+    if (scrollProgress) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollProgress.style.width = `${Math.min(100, (scrollY / maxScroll) * 100).toFixed(2)}%`;
+    }
 
     const hero = document.getElementById("top");
     if (hero && heroPhoto) {
@@ -191,7 +210,9 @@
         customModeOpen = false;
         customPanel.classList.remove("open");
         activeBrand = b;
+        activeSeries = "All";
         renderBrands();
+        renderSeriesPills();
         renderQuickModels();
         if (b !== "All") {
           const firstOfBrand = PHONES.find((p) => p.brand === b);
@@ -213,26 +234,56 @@
     brandPills.appendChild(customBtn);
   }
 
+  function renderSeriesPills() {
+    if (!seriesPills) return;
+    const pool = activeBrand === "All" ? [] : PHONES.filter((p) => p.brand === activeBrand);
+    const seriesList = Array.from(new Set(pool.map((p) => p.series).filter(Boolean)));
+    if (activeBrand === "All" || seriesList.length <= 1) {
+      seriesPills.hidden = true;
+      seriesPills.innerHTML = "";
+      return;
+    }
+    seriesPills.hidden = false;
+    seriesPills.innerHTML = `<span class="series-label">Series:</span>`;
+    ["All", ...seriesList].forEach((ser) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "series-btn" + (activeSeries === ser ? " active" : "");
+      btn.textContent = ser === "All" ? `All ${activeBrand}` : ser;
+      btn.addEventListener("click", () => {
+        activeSeries = ser;
+        renderSeriesPills();
+        renderQuickModels();
+        const first = ser === "All" ? pool[0] : pool.find((p) => p.series === ser);
+        if (first) selectPhone(first, true);
+      });
+      seriesPills.appendChild(btn);
+    });
+  }
+
   function renderQuickModels() {
-    const pool = activeBrand === "All" ? PHONES : PHONES.filter((p) => p.brand === activeBrand);
+    let pool = activeBrand === "All" ? PHONES : PHONES.filter((p) => p.brand === activeBrand);
+    if (activeBrand !== "All" && activeSeries !== "All") {
+      pool = pool.filter((p) => p.series === activeSeries);
+    }
     const sample = activeBrand === "All"
       ? [
           "vivo-x90-pro",
           "samsung-s24-ultra",
+          "samsung-a56",
           "poco-f6",
-          "samsung-a55",
-          "redmi-note-13-pro",
-          "xiaomi-14-ultra",
-          "oneplus-12",
-          "pixel-9-pro-xl",
-          "vivo-y200e",
-          "redmi-a3-go"
+          "oneplus-13",
+          "xiaomi-15-ultra",
+          "nothing-phone-2",
+          "iqoo-13",
+          "oppo-find-x8-pro",
+          "redmi-note-14-pro-plus"
         ]
           .map((id) => PHONES.find((p) => p.id === id))
           .filter(Boolean)
       : pool;
 
-    quickModels.innerHTML = `<span>${activeBrand === "All" ? "Popular:" : `${activeBrand} models:`}</span>`;
+    quickModels.innerHTML = `<span>${activeBrand === "All" ? "Popular:" : `${activeBrand} (${sample.length}):`}</span>`;
     sample.forEach((p) => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -243,15 +294,26 @@
     });
   }
 
-  // 6. Real-Time Autocomplete Search
+  // 6. Scored Real-Time Autocomplete Search
   function matchPhones(q) {
     const clean = q.trim().toLowerCase();
     if (!clean) return [];
     const tokens = clean.split(/\s+/);
-    return PHONES.filter((p) => {
-      const hay = `${p.brand} ${p.name} ${p.modelCode} ${p.soc} ${p.osTag}`.toLowerCase();
-      return tokens.every((t) => hay.includes(t));
-    }).slice(0, 12);
+    const scored = [];
+    for (const p of PHONES) {
+      const nameL = (p.name || "").toLowerCase();
+      const hay = `${p.brand} ${p.series || ""} ${p.name} ${p.aliases || ""} ${p.modelCode} ${p.soc} ${p.osTag}`.toLowerCase();
+      if (!tokens.every((t) => hay.includes(t))) continue;
+      let score = 10;
+      if (nameL === clean || (p.id || "").toLowerCase() === clean) score += 120;
+      else if (nameL.startsWith(clean + " /") || nameL === clean + " 5g" || nameL === clean + " 4g") score += 90;
+      else if (nameL.startsWith(clean)) score += 60 - Math.min(20, nameL.length - clean.length);
+      else if (nameL.includes(clean)) score += 35 - Math.min(15, nameL.length - clean.length);
+      else if ((p.aliases || "").toLowerCase().includes(clean)) score += 25;
+      scored.push({ p, score });
+    }
+    scored.sort((a, b) => b.score - a.score || (a.p.name.length - b.p.name.length));
+    return scored.slice(0, 14).map((x) => x.p);
   }
 
   function renderDropdown(matches) {
@@ -285,11 +347,16 @@
 
     searchDropdown.innerHTML = matches
       .map((p, idx) => {
-        const tierLabel = p.tier === "unsupported" ? "32-BIT BLOCKED" : `${p.tier.toUpperCase()} APK`;
+        const tierLabel = p.tier === "unsupported" ? "32-BIT BLOCKED" : `BEST: ${p.tier.toUpperCase()}`;
+        const thumbSrc = typeof window.getPhoneImageSrc === "function" ? window.getPhoneImageSrc(p) : null;
+        const thumbHtml = thumbSrc ? `<img class="drop-thumb" src="${escapeHtml(thumbSrc)}" alt="" loading="lazy" />` : "";
         return `<button type="button" class="drop-item" role="option" data-idx="${idx}">
-          <div class="drop-left">
-            <strong>${escapeHtml(p.name)}</strong>
-            <span>${escapeHtml(p.modelCode)} · ${escapeHtml(p.soc)} · ${escapeHtml(p.ram)}</span>
+          <div class="drop-row-lead">
+            ${thumbHtml}
+            <div class="drop-left">
+              <strong>${escapeHtml(p.name)}</strong>
+              <span>${escapeHtml(p.modelCode)} · ${escapeHtml(p.soc)} · ${escapeHtml(p.ram)}</span>
+            </div>
           </div>
           <span class="tier-pill ${p.tier}">${tierLabel}</span>
         </button>`;
@@ -303,9 +370,18 @@
         if (matches[idx]) {
           selectPhone(matches[idx], true);
           searchDropdown.classList.remove("open");
+          scrollToStageSmooth();
         }
       });
     });
+  }
+
+  function scrollToStageSmooth() {
+    if (!phoneShowcase) return;
+    const rect = phoneShowcase.getBoundingClientRect();
+    if (rect.top > window.innerHeight * 0.72 || rect.top < 40) {
+      phoneShowcase.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
   }
 
   searchInput.addEventListener("input", () => {
@@ -323,10 +399,14 @@
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
       focusedDropIdx = Math.max(0, focusedDropIdx - 1);
-    } else if (e.key === "Enter" && focusedDropIdx >= 0 && currentMatches[focusedDropIdx]) {
+    } else if (e.key === "Enter") {
       e.preventDefault();
-      selectPhone(currentMatches[focusedDropIdx], true);
-      searchDropdown.classList.remove("open");
+      const targetPhone = focusedDropIdx >= 0 ? currentMatches[focusedDropIdx] : currentMatches[0];
+      if (targetPhone) {
+        selectPhone(targetPhone, true);
+        searchDropdown.classList.remove("open");
+        scrollToStageSmooth();
+      }
       return;
     } else if (e.key === "Escape") {
       searchDropdown.classList.remove("open");
@@ -389,6 +469,29 @@
     phoneShowcase.classList.remove("swap-anim");
     void phoneShowcase.offsetWidth;
     phoneShowcase.classList.add("swap-anim");
+
+    [recPanel, deviceSpecsCard].forEach((el) => {
+      if (!el) return;
+      el.classList.remove("panel-refresh");
+      void el.offsetWidth;
+      el.classList.add("panel-refresh");
+    });
+  }
+
+  // Subtle desktop 3D tilt on device render stage
+  if (phoneRenderStage && window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    phoneRenderStage.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse") return;
+      const r = phoneRenderStage.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width - 0.5;
+      const ny = (e.clientY - r.top) / r.height - 0.5;
+      phoneRenderStage.style.setProperty("--rx", `${(nx * 7).toFixed(2)}deg`);
+      phoneRenderStage.style.setProperty("--ry", `${(-ny * 6).toFixed(2)}deg`);
+    });
+    phoneRenderStage.addEventListener("pointerleave", () => {
+      phoneRenderStage.style.setProperty("--rx", "0deg");
+      phoneRenderStage.style.setProperty("--ry", "0deg");
+    });
   }
 
   devicePhotoImg.addEventListener("error", () => {
@@ -473,9 +576,20 @@
         ? currentPhone.reason
         : `Previewing ${build.title} (${build.savingsLabel}). Your ${currentPhone.name}'s hardware recommendation is ${currentPhone.tier.toUpperCase()}.`;
 
-    // Sync tier switcher tabs
+    // Best-fit banner & tier switcher tabs
+    const matchInfo = typeof window.computeBestMatch === "function"
+      ? window.computeBestMatch(currentPhone)
+      : { tier: currentPhone.tier, fitScore: 98, headline: "AUTO-SELECTED BEST APK", badges: [] };
+    if (bestMatchHeadline && bestMatchBadges) {
+      bestMatchHeadline.textContent = matchInfo.headline;
+      bestMatchBadges.innerHTML = (matchInfo.badges || [])
+        .map((b) => `<span class="best-badge">${escapeHtml(b)}</span>`)
+        .join("");
+    }
     tierSwitchRow.querySelectorAll(".tier-tab").forEach((t) => {
-      t.classList.toggle("active", t.getAttribute("data-tier") === selectedTierId);
+      const tid = t.getAttribute("data-tier");
+      t.classList.toggle("active", tid === selectedTierId);
+      t.classList.toggle("is-best", !isBlocked && tid === matchInfo.tier);
     });
 
     // Metadata grid
@@ -566,6 +680,54 @@
 
     dlModal.classList.add("open");
     dlModal.setAttribute("aria-hidden", "false");
+    showStarToast(build, currentPhone);
+  }
+
+  function showStarToast(build, phone) {
+    if (!starToast) return;
+    if (starToastTitle && starToastText) {
+      starToastTitle.textContent = "Support Pixel Camera Pro ★";
+      starToastText.textContent = `${build ? build.shortName : "APK"} for ${phone ? phone.name : "your phone"} is ready — give our GitHub repo a Star to help add more devices!`;
+    }
+    starToast.classList.remove("show", "paused");
+    if (starToastProgress) {
+      starToastProgress.style.animation = "none";
+      void starToastProgress.offsetWidth;
+      starToastProgress.style.animation = "";
+    }
+    starToast.classList.add("show");
+    starToast.setAttribute("aria-hidden", "false");
+    clearTimeout(starToastTimer);
+    starToastTimer = setTimeout(hideStarToast, 10000);
+  }
+
+  function hideStarToast() {
+    if (!starToast) return;
+    clearTimeout(starToastTimer);
+    starToast.classList.remove("show", "paused");
+    starToast.setAttribute("aria-hidden", "true");
+  }
+
+  if (starToastClose) {
+    starToastClose.addEventListener("click", hideStarToast);
+  }
+  if (starToast) {
+    starToast.addEventListener("mouseenter", () => {
+      starToast.classList.add("paused");
+      clearTimeout(starToastTimer);
+    });
+    starToast.addEventListener("mouseleave", () => {
+      if (starToast.classList.contains("show")) {
+        starToast.classList.remove("paused");
+        starToastTimer = setTimeout(hideStarToast, 4500);
+      }
+    });
+  }
+  if (modalRealDownloadLink) {
+    modalRealDownloadLink.addEventListener("click", () => {
+      const build = BUILDS[selectedTierId] || BUILDS.pro;
+      showStarToast(build, currentPhone);
+    });
   }
 
   openDownloadBtn.addEventListener("click", openDownloadModal);
@@ -578,7 +740,10 @@
     if (e.target === dlModal) closeModal();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && dlModal.classList.contains("open")) closeModal();
+    if (e.key === "Escape") {
+      if (dlModal.classList.contains("open")) closeModal();
+      if (starToast && starToast.classList.contains("show")) hideStarToast();
+    }
   });
 
   function escapeHtml(s) {
@@ -591,5 +756,6 @@
 
   // Initial Mount
   renderBrands();
+  renderSeriesPills();
   if (currentPhone) selectPhone(currentPhone, false);
 })();

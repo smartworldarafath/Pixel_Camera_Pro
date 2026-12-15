@@ -88,8 +88,8 @@ Instead of relying on hardcoded Pixel device allowlists or closed Play feature s
 <td width="33%" valign="top">
 
 ### Universal Android 11–16+
-- SoC-hardened (`GCamAuxSocGuard`) for MediaTek, Snapdragon, and Exynos chipsets
-- Dynamic Camera2 probing across Samsung, Vivo/iQOO, Xiaomi/Poco & Oppo/OnePlus
+- SoC & HAL-hardened (`GCamAuxSocGuard v2`) for MediaTek, Snapdragon, and Exynos (`LIMITED`/RAW/Fold/`isAuxCameraSafe`)
+- Dynamic Camera2 probing across **263+** Samsung, Vivo/iQOO, Xiaomi/Redmi/POCO, Oppo/OnePlus & Nothing devices
 - Zero root, zero Magisk, and zero external split APKs needed
 
 </td>
@@ -132,8 +132,8 @@ Instead of relying on hardcoded Pixel device allowlists or closed Play feature s
 
 ## Setup and Permissions
 
-1. Use the interactive **[Device Compatibility & APK Finder](https://smartworldarafath.github.io/Pixel_Camera_Pro/)** or download the standalone **`arm64-v8a`** APK that fits your phone from the [Latest Release (`Pro` / `Balanced` / `Lite`)](https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/latest) (`264–438 MiB` — or grab the full [`Universal` (`789 MiB`)](https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/tag/v11.3.038-universal) bundle with every module included).
-2. Install the APK on any `arm64-v8a` device running **Android 11 to Android 16+** (`Camera2 FULL` or `LEVEL_3`) and allow **Camera**, **Microphone**, and **Photos & videos** permissions when prompted.
+1. Use the interactive **[Device Compatibility & APK Finder (`263+` models)](https://smartworldarafath.github.io/Pixel_Camera_Pro/)** or download the standalone **`arm64-v8a`** APK tailored for your phone from [`v11.3.038-tiers`](https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/tag/v11.3.038-tiers) (`264.24–438.04 MiB` — or grab [`Universal` (`788.94 MiB`)](https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/tag/v11.3.038-universal) with every module included).
+2. Install the APK on any `arm64-v8a` device running **Android 11 to Android 16+** (`Camera2 LEVEL_3`, `FULL`, or `LIMITED` — safely guarded by `GCamAuxSocGuard v2`) and allow **Camera**, **Microphone**, and **Photos & videos** permissions when prompted.
 3. On Vivo OriginOS, Xiaomi HyperOS, Oppo ColorOS, or Samsung One UI, allow **Background activity / Unrestricted battery** if you use long **Night Sight (`40s`)** or background HDR+ processing.
 
 <details>
@@ -141,7 +141,7 @@ Instead of relying on hardcoded Pixel device allowlists or closed Play feature s
 
 - `app/` — Full decompiled APK project (`AndroidManifest.xml`, `apktool.yml`, `res/`, `smali*`, `assets/`, `unknown/`), cleaned to `minSdkVersion 30` with split-bundle requirements stripped.
 - `src/java/` — Custom Java sources (`GCamAuxBokeh.java`, `GCamAuxVideoRelay.java`, `GCamAuxSocGuard.java`).
-- `docs/` — Interactive GitHub Pages Device Finder & Compatibility Portal (`https://smartworldarafath.github.io/Pixel_Camera_Pro/`).
+- `docs/` — Interactive GitHub Pages Device Finder & Compatibility Portal (`https://smartworldarafath.github.io/Pixel_Camera_Pro/`) with `263` phone models & official product cutouts.
 - `scripts/build_standalone_universal.py` — Standalone APK bundler merging the compiled base APK with native libraries and assets.
 
 ```bash

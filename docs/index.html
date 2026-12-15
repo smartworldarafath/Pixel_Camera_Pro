@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Fixed Minimal Navigation Bar -->
   <header class="nav" id="siteNav" data-tone="dark" data-solid="false" data-open="false">
@@ -19,10 +20,16 @@
       <span class="brand-icon"><img src="assets/icon.png" alt="Pixel Camera Pro icon" width="36" height="36" /></span>
       <span>Pixel Camera Pro</span>
     </a>
-    <button class="burger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
-      <span></span>
-      <span></span>
-    </button>
+    <div class="nav-actions">
+      <a class="nav-github" href="https://github.com/smartworldarafath/Pixel_Camera_Pro" target="_blank" rel="noopener noreferrer" aria-label="Open Pixel Camera Pro on GitHub">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1-.02-1.96-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.1 11.1 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.07.78 2.15 0 1.56-.01 2.81-.01 3.19 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+        <span class="nav-github-label">GitHub</span>
+      </a>
+      <button class="burger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </header>
 
   <!-- Full-Screen Editorial Overlay Menu -->
@@ -116,6 +123,8 @@
         <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Matching phones"></div>
 
         <div class="brand-pills" id="brandPills"></div>
+
+        <div class="series-pills" id="seriesPills" hidden></div>
 
         <div class="quick-models" id="quickModels"></div>
 
@@ -256,13 +265,21 @@
             </div>
           </div>
 
+          <div class="best-match-strip" id="bestMatchStrip">
+            <div class="best-match-head">
+              <span class="best-dot" aria-hidden="true"></span>
+              <strong id="bestMatchHeadline">AUTO-SELECTED BEST APK: PRO EDITION (438.04 MiB) · 99% FIT</strong>
+            </div>
+            <div class="best-badges" id="bestMatchBadges"></div>
+          </div>
+
           <!-- Compare / Switch APK Tier Pills -->
           <div>
-            <div class="spec-k" style="margin-bottom:8px;">Switch or Compare APK Tier for This Device</div>
+            <div class="spec-k" style="margin-bottom:8px;">Auto-Matched Best APK (or Compare Other Editions)</div>
             <div class="rec-tier-switch" id="tierSwitchRow">
               <button type="button" class="tier-tab active" data-tier="pro">Pro · 438.04 MiB</button>
               <button type="button" class="tier-tab" data-tier="balanced">Balanced · 367.38 MiB</button>
-              <button type="button" class="tier-tab" data-tier="lite">Lite · 264.23 MiB</button>
+              <button type="button" class="tier-tab" data-tier="lite">Lite · 264.24 MiB</button>
               <button type="button" class="tier-tab" data-tier="universal">Universal · 788.94 MiB</button>
             </div>
           </div>
@@ -368,7 +385,7 @@
       </div>
 
       <div class="service-row" data-r="line">
-        <h3>Lite (264.23 MiB)</h3>
+        <h3>Lite (264.24 MiB)</h3>
         <div class="service-right">
           <p>Only 1/3rd the original file size for 64-bit budget phones &amp; low storage. Retains <code>libgcastartup.so</code>, <code>camera_vkp</code> startup assets, HDR+/Night Sight 40s, 50× zoom, Selfie HD &amp; CPU <code>GCamAuxBokeh</code> blur.</p>
           <a href="#finder" class="ul-link tier-jump" data-jump-tier="lite">inspect Lite build</a>
@@ -440,15 +457,15 @@
       <div class="faq-list">
         <details open>
           <summary>Why is there no 32-bit (armeabi-v7a) APK for budget phones?<span class="faq-icon" aria-hidden="true">+</span></summary>
-          <p class="faq-body">Google Pixel Camera 11.3 (<code>com.google.android.GoogleCamera</code>) is compiled strictly for 64-bit <code>arm64-v8a</code> native engines (<code>libgcastartup.so</code>, <code>libcyclops.so</code>, <code>liblightcycle.so</code>). Most budget Android 11+ phones already run 64-bit <code>arm64-v8a</code> OS and work cleanly with our slimmed <strong>Lite</strong> (<code>264.23 MiB</code>) build; only phones running a 32-bit-only OS fail to install.</p>
+          <p class="faq-body">Google Pixel Camera 11.3 (<code>com.google.android.GoogleCamera</code>) is compiled strictly for 64-bit <code>arm64-v8a</code> native engines (<code>libgcastartup.so</code>, <code>libcyclops.so</code>, <code>liblightcycle.so</code>). Every phone in our 263-device catalog runs 64-bit <code>arm64-v8a</code> OS and works with our slimmed <strong>Lite</strong> (<code>264.24 MiB</code>) or higher builds; only older 32-bit-only OS phones fail to install.</p>
         </details>
         <details>
           <summary>How does GCamAuxSocGuard prevent MediaTek, Exynos &amp; Snapdragon crashes?<span class="faq-icon" aria-hidden="true">+</span></summary>
-          <p class="faq-body">At startup, <code>GCamAuxSocGuard</code> reads <code>Build.SOC_MANUFACTURER</code> / <code>ro.board.platform</code> and bundled split availability. On <strong>MediaTek</strong> (Dimensity/Helio) and <strong>Samsung Exynos</strong>, it forces CPU HDR+ Finish (<code>kCpu</code>), CPU alignment warp (<code>acat_cpu_warp</code>), and disables Mali/Immortalis/Xclipse OpenCL kernel prewarm, <code>gpu_sampled_image</code>, <code>spatial_rgb_enabled</code>, and <code>shasta_zsl</code> deadlocks. On <strong>Snapdragon</strong>, it blocks EdgeTPU/Darwinn/GXP delegates and engages extra GPU/ZSL memory guards on 4GB RAM devices, while gating omitted packs cleanly in <strong>Balanced</strong> &amp; <strong>Lite</strong>.</p>
+          <p class="faq-body">At startup, <code>GCamAuxSocGuard v2</code> reads <code>Build.SOC_MANUFACTURER</code> / <code>ro.board.platform</code>, Camera2 capabilities, and bundled split availability. On <strong>MediaTek</strong> and <strong>Samsung Exynos</strong>, it forces CPU HDR+ Finish (<code>kCpu</code>), CPU alignment warp (<code>acat_cpu_warp</code>), and disables Mali/Immortalis/Xclipse OpenCL kernel prewarm, <code>gpu_sampled_image</code>, <code>spatial_rgb_enabled</code>, and <code>shasta_zsl</code> deadlocks. On <strong>LIMITED HAL</strong>, foldable (<code>Z Fold/Flip</code>, <code>X Fold</code>), or non-RAW phones, it gates RAW/ManualSensor/Fold Lottie flags cleanly and filters unsafe <code>&lt;=2MP</code> macro/vendor aux camera IDs via <code>isAuxCameraSafe</code>.</p>
         </details>
         <details>
           <summary>What is the difference between Pro, Balanced, Lite, and Universal?<span class="faq-icon" aria-hidden="true">+</span></summary>
-          <p class="faq-body"><strong>Universal</strong> (<code>788.94 MiB</code>) includes all 18 Play splits untouched and uncompressed. <strong>Pro</strong> (<code>438.04 MiB</code>) removes the EdgeTPU-blocked Add Me (<code>210 MiB</code>), Guided Frame (<code>32 MiB</code>), Pixel Fold animations, and compresses <code>.so</code> libraries. <strong>Balanced</strong> (<code>367.38 MiB</code>) targets mid-rangers by keeping full Pixel Portrait &amp; HDR+ engines while trimming optional audio/motion TPU packs. <strong>Lite</strong> (<code>264.23 MiB</code>) removes heavy Pixel Portrait matting (<code>103 MiB</code>) while keeping VKP startup assets and custom CPU <code>GCamAuxBokeh</code> / <code>AMBER</code> blur.</p>
+          <p class="faq-body"><strong>Universal</strong> (<code>788.94 MiB</code>) includes all 18 Play splits untouched and uncompressed. <strong>Pro</strong> (<code>438.04 MiB</code>) removes the EdgeTPU-blocked Add Me (<code>210 MiB</code>), Guided Frame (<code>32 MiB</code>), Pixel Fold animations, and compresses <code>.so</code> libraries. <strong>Balanced</strong> (<code>367.38 MiB</code>) targets mid-rangers by keeping full Pixel Portrait &amp; HDR+ engines while trimming optional audio/motion TPU packs. <strong>Lite</strong> (<code>264.24 MiB</code>) removes heavy Pixel Portrait matting (<code>103 MiB</code>) while keeping VKP startup assets and custom CPU <code>GCamAuxBokeh</code> / <code>AMBER</code> blur.</p>
         </details>
         <details>
           <summary>Does Add Me (COTTAGE) work on Samsung, Vivo, or Xiaomi?<span class="faq-icon" aria-hidden="true">+</span></summary>
@@ -456,7 +473,7 @@
         </details>
         <details>
           <summary>Which build has been verified on real hardware?<span class="faq-icon" aria-hidden="true">+</span></summary>
-          <p class="faq-body"><strong>Universal (<code>788.95 MiB</code>)</strong> was tested directly on Android hardware across Photo, Portrait, Video, Night Sight, and Panorama/360°. <strong>Pro</strong>, <strong>Balanced</strong>, and <strong>Lite</strong> passed structural <code>zipalign</code>, <code>apksigner</code> v1/v2/v3, and manifest checks; if you ever hit a runtime quirk on a trimmed tier, upgrade seamlessly using <strong>Universal</strong> (all 4 APKs share the exact same certificate).</p>
+          <p class="faq-body"><strong>Universal (<code>788.94 MiB</code>)</strong> was live-tested earlier on Android hardware across Photo, Portrait, Video, Night Sight, and Panorama/360°. The latest <strong>SoC &amp; Camera2-hardened Pro, Balanced, Lite &amp; Universal</strong> builds passed expanded JVM unit tests across 8 SoC/HAL profiles, <code>aapt2</code>, <code>zipalign</code>, and <code>apksigner</code> v1/v2/v3 checks (all 4 share the same signing cert for seamless upgrades).</p>
         </details>
         <details>
           <summary>What permissions should I enable after installing?<span class="faq-icon" aria-hidden="true">+</span></summary>
@@ -496,7 +513,7 @@
           <h4>Downloads</h4>
           <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Pro_arm64-v8a.apk">Pro (438.04 MiB)</a>
           <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Balanced_arm64-v8a.apk">Balanced (367.38 MiB)</a>
-          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Lite_arm64-v8a.apk">Lite (264.23 MiB)</a>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Lite_arm64-v8a.apk">Lite (264.24 MiB)</a>
           <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-universal/PixelCamera_11.3_Universal_Android11Plus.apk">Universal (788.94 MiB)</a>
         </div>
         <div>
@@ -576,6 +593,25 @@
       </div>
     </div>
   </div>
+
+  <!-- Medium GitHub Star Toast Notification -->
+  <aside class="star-toast" id="starToast" role="status" aria-live="polite" aria-hidden="true">
+    <div class="star-toast-head">
+      <div class="star-toast-badge" aria-hidden="true">★</div>
+      <div class="star-toast-copy">
+        <strong id="starToastTitle">Enjoying Pixel Camera Pro?</strong>
+        <p id="starToastText">Your best-fit APK is ready — give our GitHub repo a ★ Star to support compatibility updates for every Android model!</p>
+      </div>
+      <button type="button" class="star-toast-close" id="starToastClose" aria-label="Dismiss notification">✕</button>
+    </div>
+    <div class="star-toast-actions">
+      <a class="star-toast-cta" id="starToastRepoLink" href="https://github.com/smartworldarafath/Pixel_Camera_Pro" target="_blank" rel="noopener noreferrer">
+        <span>★ Star Repo on GitHub</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <div class="toast-progress" id="starToastProgress" aria-hidden="true"></div>
+  </aside>
 
   <script src="phones-data.js"></script>
   <script src="app.js"></script>

@@ -14,6 +14,36 @@
     .end annotation
 .end field
 
+.field private static final FOLD_SPLIT_FLAGS:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final HOTSHOT_SPLIT_FLAGS:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final MANUAL_SENSOR_FLAGS:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
 .field private static final MOTIONBLUR_SPLIT_FLAGS:Ljava/util/Set;
     .annotation system Ldalvik/annotation/Signature;
         value = {
@@ -55,6 +85,16 @@
 .end field
 
 .field private static final PORTRAIT_SPLIT_FLAGS:Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Set<",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field private static final RAW_FALLBACK_FLAGS:Ljava/util/Set;
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "Ljava/util/Set<",
@@ -110,11 +150,21 @@
 
 .field private static volatile cachedContext:Landroid/content/Context;
 
+.field private static volatile camera2Probed:Z
+
 .field private static volatile hasDeepRestore:Z
+
+.field private static volatile hasHotshot:Z
+
+.field private static volatile hasMadeYouLook:Z
+
+.field private static volatile hasManualSensor:Z
 
 .field private static volatile hasMotionBlur:Z
 
 .field private static volatile hasPortraitModels:Z
+
+.field private static volatile hasRearRawSensor:Z
 
 .field private static volatile hasSmartCapture:Z
 
@@ -123,6 +173,8 @@
 .field private static volatile hasSpeechEnhancer:Z
 
 .field private static volatile hasVendorOpenCl:Z
+
+.field private static volatile isLimitedHardware:Z
 
 .field private static volatile lowMemoryDevice:Z
 
@@ -135,259 +187,523 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .locals 49
+    .locals 20
 
-    .line 31
+    .line 37
     const/4 v0, 0x0
 
     sput-boolean v0, LGCamAuxSocGuard;->socInitialized:Z
 
-    .line 32
+    .line 38
     sput-boolean v0, LGCamAuxSocGuard;->assetsChecked:Z
 
-    .line 33
+    .line 39
     const/4 v1, 0x0
 
     sput-object v1, LGCamAuxSocGuard;->cachedContext:Landroid/content/Context;
 
-    .line 35
+    .line 41
     sput v0, LGCamAuxSocGuard;->socVendor:I
 
-    .line 36
+    .line 42
     const-string v1, ""
 
     sput-object v1, LGCamAuxSocGuard;->socSignature:Ljava/lang/String;
 
-    .line 37
+    .line 43
     sput-boolean v0, LGCamAuxSocGuard;->lowMemoryDevice:Z
 
-    .line 38
+    .line 44
     sput-boolean v0, LGCamAuxSocGuard;->hasVendorOpenCl:Z
 
-    .line 40
-    const/4 v0, 0x1
+    .line 46
+    const/4 v1, 0x1
 
-    sput-boolean v0, LGCamAuxSocGuard;->hasPortraitModels:Z
-
-    .line 41
-    sput-boolean v0, LGCamAuxSocGuard;->hasSpeechEnhancer:Z
-
-    .line 42
-    sput-boolean v0, LGCamAuxSocGuard;->hasSmartCapture:Z
-
-    .line 43
-    sput-boolean v0, LGCamAuxSocGuard;->hasMotionBlur:Z
-
-    .line 44
-    sput-boolean v0, LGCamAuxSocGuard;->hasDeepRestore:Z
-
-    .line 45
-    sput-boolean v0, LGCamAuxSocGuard;->hasSmartZoom:Z
+    sput-boolean v1, LGCamAuxSocGuard;->hasPortraitModels:Z
 
     .line 47
-    const-string v47, "gcam.enable_opencl_cache_prewarm"
+    sput-boolean v1, LGCamAuxSocGuard;->hasSpeechEnhancer:Z
 
-    const-string v48, "pd_image_format_is_raw_depth"
+    .line 48
+    sput-boolean v1, LGCamAuxSocGuard;->hasSmartCapture:Z
 
-    const-string v1, "camcorder.sm_use_darwinn_tpu_delegate"
+    .line 49
+    sput-boolean v1, LGCamAuxSocGuard;->hasMotionBlur:Z
 
-    const-string v2, "camera.artemis_tpu"
+    .line 50
+    sput-boolean v1, LGCamAuxSocGuard;->hasDeepRestore:Z
+
+    .line 51
+    sput-boolean v1, LGCamAuxSocGuard;->hasSmartZoom:Z
+
+    .line 52
+    sput-boolean v1, LGCamAuxSocGuard;->hasMadeYouLook:Z
+
+    .line 53
+    sput-boolean v1, LGCamAuxSocGuard;->hasHotshot:Z
+
+    .line 55
+    sput-boolean v0, LGCamAuxSocGuard;->camera2Probed:Z
+
+    .line 56
+    sput-boolean v1, LGCamAuxSocGuard;->hasRearRawSensor:Z
+
+    .line 57
+    sput-boolean v1, LGCamAuxSocGuard;->hasManualSensor:Z
+
+    .line 58
+    sput-boolean v0, LGCamAuxSocGuard;->isLimitedHardware:Z
+
+    .line 60
+    const/16 v2, 0x30
+
+    new-array v2, v2, [Ljava/lang/String;
+
+    const-string v3, "camcorder.sm_use_darwinn_tpu_delegate"
+
+    aput-object v3, v2, v0
+
+    const-string v3, "camera.artemis_tpu"
+
+    aput-object v3, v2, v1
 
     const-string v3, "camera.mts_sc_accel_tpu"
 
-    const-string v4, "camera.mts_nima_aesthetic_tpu"
+    const/4 v4, 0x2
 
-    const-string v5, "camera.face_db"
+    aput-object v3, v2, v4
 
-    const-string v6, "camera.face_db_darwinn"
+    const-string v3, "camera.mts_nima_aesthetic_tpu"
 
-    const-string v7, "camera.face_db_tm"
+    const/4 v5, 0x3
 
-    const-string v8, "camera.face_db_smart_emb"
+    aput-object v3, v2, v5
 
-    const-string v9, "camera.hawk_enabled"
+    const-string v3, "camera.face_db"
 
-    const-string v10, "camera.hawk_tpu_enabled"
+    const/4 v6, 0x4
 
-    const-string v11, "camera.snowcrab_enabled"
+    aput-object v3, v2, v6
 
-    const-string v12, "camera.snowcrab_eligible"
+    const-string v3, "camera.face_db_darwinn"
 
-    const-string v13, "camera.lasagna.use_darwinn"
+    const/4 v7, 0x5
 
-    const-string v14, "camera.gouda.use_darwinn_offline_compilation"
+    aput-object v3, v2, v7
 
-    const-string v15, "camera.gouda.foreground_color_estimator_use_tpu"
+    const-string v3, "camera.face_db_tm"
 
-    const-string v16, "camera.gouda.firefly_xeno_jet_cl"
+    const/4 v8, 0x6
 
-    const-string v17, "camera.gouda.cl_seg"
+    aput-object v3, v2, v8
 
-    const-string v18, "camera.gouda.depth_use_opencl"
+    const-string v3, "camera.face_db_smart_emb"
+
+    const/4 v9, 0x7
+
+    aput-object v3, v2, v9
+
+    const-string v3, "camera.hawk_enabled"
+
+    const/16 v10, 0x8
+
+    aput-object v3, v2, v10
+
+    const-string v3, "camera.hawk_tpu_enabled"
+
+    const/16 v11, 0x9
+
+    aput-object v3, v2, v11
+
+    const-string v3, "camera.snowcrab_enabled"
+
+    const/16 v12, 0xa
+
+    aput-object v3, v2, v12
+
+    const-string v3, "camera.snowcrab_eligible"
+
+    const/16 v13, 0xb
+
+    aput-object v3, v2, v13
+
+    const-string v3, "camera.lasagna.use_darwinn"
+
+    const/16 v14, 0xc
+
+    aput-object v3, v2, v14
+
+    const-string v3, "camera.gouda.use_darwinn_offline_compilation"
+
+    const/16 v15, 0xd
+
+    aput-object v3, v2, v15
+
+    const-string v3, "camera.gouda.foreground_color_estimator_use_tpu"
+
+    const/16 v16, 0xe
+
+    aput-object v3, v2, v16
+
+    const-string v3, "camera.gouda.firefly_xeno_jet_cl"
+
+    const/16 v17, 0xf
+
+    aput-object v3, v2, v17
+
+    const-string v3, "camera.gouda.cl_seg"
+
+    move/from16 v18, v0
+
+    const/16 v0, 0x10
+
+    aput-object v3, v2, v0
+
+    const/16 v3, 0x11
+
+    const-string v19, "camera.gouda.depth_use_opencl"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x12
 
     const-string v19, "camera.gouda.portrait_depth_use_tpu"
 
-    const-string v20, "camera.gouda.portrait_matting_use_tpu"
+    aput-object v19, v2, v3
 
-    const-string v21, "camera.gouda.hair_matting_use_tpu"
+    const/16 v3, 0x13
 
-    const-string v22, "camera.gouda.portrait_segmenter_use_tpu"
+    const-string v19, "camera.gouda.portrait_matting_use_tpu"
 
-    const-string v23, "segmenter_use_darwinn_tpu_delegate"
+    aput-object v19, v2, v3
 
-    const-string v24, "camera.almond_use_tpu"
+    const/16 v3, 0x14
 
-    const-string v25, "camera.almond_use_tpu_server_flag"
+    const-string v19, "camera.gouda.hair_matting_use_tpu"
 
-    const-string v26, "camera.almond_enabled"
+    aput-object v19, v2, v3
 
-    const-string v27, "camera.cyclops_use_tpu"
+    const/16 v3, 0x15
 
-    const-string v28, "camera.cottage_use_tpu"
+    const-string v19, "camera.gouda.portrait_segmenter_use_tpu"
 
-    const-string v29, "gcam.walnut_enabled"
+    aput-object v19, v2, v3
 
-    const-string v30, "gcam.walnut_ml"
+    const/16 v3, 0x16
 
-    const-string v31, "camera.mochi_enabled"
+    const-string v19, "segmenter_use_darwinn_tpu_delegate"
 
-    const-string v32, "camera.bento_enabled"
+    aput-object v19, v2, v3
 
-    const-string v33, "camera.bento_use_separable_merge"
+    const/16 v3, 0x17
 
-    const-string v34, "camera.bento_edamame_enabled"
+    const-string v19, "camera.almond_use_tpu"
 
-    const-string v35, "camera.gouda.bento_enabled"
+    aput-object v19, v2, v3
 
-    const-string v36, "camera.nighthawk_nonlinear_enabled"
+    const/16 v3, 0x18
 
-    const-string v37, "camera.nighthawk_linear_enabled"
+    const-string v19, "camera.almond_use_tpu_server_flag"
 
-    const-string v38, "camera.pecan_enabled"
+    aput-object v19, v2, v3
 
-    const-string v39, "camera.pecan_pie_enabled"
+    const/16 v3, 0x19
 
-    const-string v40, "camera.pecan_v2_enabled"
+    const-string v19, "camera.almond_enabled"
 
-    const-string v41, "camera.pecan_v2_eligible"
+    aput-object v19, v2, v3
 
-    const-string v42, "camera.pecan_light_mode_enabled"
+    const/16 v3, 0x1a
 
-    const-string v43, "camera.pecan_allow_tpu_graph_release"
+    const-string v19, "camera.cyclops_use_tpu"
 
-    const-string v44, "camera.hdr_gxp.RESTART"
+    aput-object v19, v2, v3
 
-    const-string v45, "camera_hdr_gxp_restart_remote"
+    const/16 v3, 0x1b
 
-    const-string v46, "gcam.enable_finish_raw_opencl"
+    const-string v19, "camera.cottage_use_tpu"
 
-    filled-new-array/range {v1 .. v48}, [Ljava/lang/String;
+    aput-object v19, v2, v3
 
-    move-result-object v0
+    const/16 v3, 0x1c
 
-    invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+    const-string v19, "gcam.walnut_enabled"
 
-    move-result-object v0
+    aput-object v19, v2, v3
 
-    sput-object v0, LGCamAuxSocGuard;->NON_TENSOR_FALSE:Ljava/util/Set;
+    const/16 v3, 0x1d
 
-    .line 98
-    const-string v0, "camera.acat_cpu_warp"
+    const-string v19, "gcam.walnut_ml"
 
-    const-string v1, "segmenter_force_cpu_inference"
+    aput-object v19, v2, v3
 
-    filled-new-array {v0, v1}, [Ljava/lang/String;
+    const/16 v3, 0x1e
 
-    move-result-object v0
+    const-string v19, "camera.mochi_enabled"
 
-    invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+    aput-object v19, v2, v3
 
-    move-result-object v0
+    const/16 v3, 0x1f
 
-    sput-object v0, LGCamAuxSocGuard;->NON_TENSOR_TRUE:Ljava/util/Set;
+    const-string v19, "camera.bento_enabled"
 
-    .line 103
-    const-string v10, "camera.gouda.shasta_zsl"
+    aput-object v19, v2, v3
 
-    const-string v11, "camera.kepler_v1_enabled"
+    const/16 v3, 0x20
 
-    const-string v1, "camera.gpu_sampled_image"
+    const-string v19, "camera.bento_use_separable_merge"
 
-    const-string v2, "camera.gpu_data_buffer"
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x21
+
+    const-string v19, "camera.bento_edamame_enabled"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x22
+
+    const-string v19, "camera.gouda.bento_enabled"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x23
+
+    const-string v19, "camera.nighthawk_nonlinear_enabled"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x24
+
+    const-string v19, "camera.nighthawk_linear_enabled"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x25
+
+    const-string v19, "camera.pecan_enabled"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x26
+
+    const-string v19, "camera.pecan_pie_enabled"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x27
+
+    const-string v19, "camera.pecan_v2_enabled"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x28
+
+    const-string v19, "camera.pecan_v2_eligible"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x29
+
+    const-string v19, "camera.pecan_light_mode_enabled"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x2a
+
+    const-string v19, "camera.pecan_allow_tpu_graph_release"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x2b
+
+    const-string v19, "camera.hdr_gxp.RESTART"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x2c
+
+    const-string v19, "camera_hdr_gxp_restart_remote"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x2d
+
+    const-string v19, "gcam.enable_finish_raw_opencl"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x2e
+
+    const-string v19, "gcam.enable_opencl_cache_prewarm"
+
+    aput-object v19, v2, v3
+
+    const/16 v3, 0x2f
+
+    const-string v19, "pd_image_format_is_raw_depth"
+
+    aput-object v19, v2, v3
+
+    invoke-static {v2}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+
+    move-result-object v2
+
+    sput-object v2, LGCamAuxSocGuard;->NON_TENSOR_FALSE:Ljava/util/Set;
+
+    .line 111
+    new-array v2, v4, [Ljava/lang/String;
+
+    const-string v3, "camera.acat_cpu_warp"
+
+    aput-object v3, v2, v18
+
+    const-string v3, "segmenter_force_cpu_inference"
+
+    aput-object v3, v2, v1
+
+    invoke-static {v2}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+
+    move-result-object v2
+
+    sput-object v2, LGCamAuxSocGuard;->NON_TENSOR_TRUE:Ljava/util/Set;
+
+    .line 116
+    new-array v2, v13, [Ljava/lang/String;
+
+    const-string v3, "camera.gpu_sampled_image"
+
+    aput-object v3, v2, v18
+
+    const-string v3, "camera.gpu_data_buffer"
+
+    aput-object v3, v2, v1
 
     const-string v3, "portrait_enable_gpu_boost"
 
-    const-string v4, "camera.mts_gpu"
+    aput-object v3, v2, v4
 
-    const-string v5, "camera.mts_gpu_yuv"
+    const-string v3, "camera.mts_gpu"
 
-    const-string v6, "camera.face_db_gpu"
+    aput-object v3, v2, v5
 
-    const-string v7, "camera.spatial_rgb_enabled"
+    const-string v3, "camera.mts_gpu_yuv"
 
-    const-string v8, "camera.shasta_psl"
+    aput-object v3, v2, v6
 
-    const-string v9, "camera.shasta_zsl"
+    const-string v3, "camera.face_db_gpu"
 
-    filled-new-array/range {v1 .. v11}, [Ljava/lang/String;
+    aput-object v3, v2, v7
 
-    move-result-object v0
+    const-string v3, "camera.spatial_rgb_enabled"
 
-    invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+    aput-object v3, v2, v8
 
-    move-result-object v0
+    const-string v3, "camera.shasta_psl"
 
-    sput-object v0, LGCamAuxSocGuard;->CPU_SAFE_GPU_ZSL_FALSE:Ljava/util/Set;
+    aput-object v3, v2, v9
 
-    .line 117
-    const-string v0, "camera.artemis_dsp"
+    const-string v3, "camera.shasta_zsl"
 
-    const-string v1, "camera.artemis_dsp_in_video"
+    aput-object v3, v2, v10
 
-    filled-new-array {v0, v1}, [Ljava/lang/String;
+    const-string v3, "camera.gouda.shasta_zsl"
 
-    move-result-object v0
+    aput-object v3, v2, v11
 
-    invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+    const-string v3, "camera.kepler_v1_enabled"
 
-    move-result-object v0
+    aput-object v3, v2, v12
 
-    sput-object v0, LGCamAuxSocGuard;->NON_QUALCOMM_DSP_FALSE:Ljava/util/Set;
+    invoke-static {v2}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
 
-    .line 122
-    const-string v14, "camera.gouda.enable_edam"
+    move-result-object v2
 
-    const-string v15, "camera.gouda.enable_lancet"
+    sput-object v2, LGCamAuxSocGuard;->CPU_SAFE_GPU_ZSL_FALSE:Ljava/util/Set;
 
-    const-string v1, "camera.gouda.matting_enabled"
+    .line 130
+    new-array v2, v4, [Ljava/lang/String;
+
+    const-string v3, "camera.artemis_dsp"
+
+    aput-object v3, v2, v18
+
+    const-string v3, "camera.artemis_dsp_in_video"
+
+    aput-object v3, v2, v1
+
+    invoke-static {v2}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+
+    move-result-object v2
+
+    sput-object v2, LGCamAuxSocGuard;->NON_QUALCOMM_DSP_FALSE:Ljava/util/Set;
+
+    .line 135
+    new-array v0, v0, [Ljava/lang/String;
+
+    const-string v2, "camera.gouda.matting_enabled"
+
+    aput-object v2, v0, v18
 
     const-string v2, "camera.gouda.firefly_enabled"
 
-    const-string v3, "portrait_use_ml"
+    aput-object v2, v0, v1
 
-    const-string v4, "camera.gouda.rear_rgbpd"
+    const-string v2, "camera.gouda.firefly_cpu"
 
-    const-string v5, "camera.gouda.front_learned"
+    aput-object v2, v0, v4
 
-    const-string v6, "camera.gouda.front_learned_v2"
+    const-string v2, "portrait_use_ml"
 
-    const-string v7, "camera.gouda.enable_physeter"
+    aput-object v2, v0, v5
 
-    const-string v8, "camera.gouda.enable_physeter_v2"
+    const-string v2, "camera.gouda.rear_rgbpd"
 
-    const-string v9, "camera.gouda.enable_physeter_v3"
+    aput-object v2, v0, v6
 
-    const-string v10, "camera.gouda.enable_front_physeter_v3"
+    const-string v2, "camera.gouda.front_learned"
 
-    const-string v11, "camera.gouda.stdepth"
+    aput-object v2, v0, v7
 
-    const-string v12, "camera.gouda.stdepth_mantis"
+    const-string v2, "camera.gouda.front_learned_v2"
 
-    const-string v13, "camera.gouda.pirate_enable"
+    aput-object v2, v0, v8
 
-    filled-new-array/range {v1 .. v15}, [Ljava/lang/String;
+    const-string v2, "camera.gouda.enable_physeter"
 
-    move-result-object v0
+    aput-object v2, v0, v9
+
+    const-string v2, "camera.gouda.enable_physeter_v2"
+
+    aput-object v2, v0, v10
+
+    const-string v2, "camera.gouda.enable_physeter_v3"
+
+    aput-object v2, v0, v11
+
+    const-string v2, "camera.gouda.enable_front_physeter_v3"
+
+    aput-object v2, v0, v12
+
+    const-string v2, "camera.gouda.stdepth"
+
+    aput-object v2, v0, v13
+
+    const-string v2, "camera.gouda.stdepth_mantis"
+
+    aput-object v2, v0, v14
+
+    const-string v2, "camera.gouda.pirate_enable"
+
+    aput-object v2, v0, v15
+
+    const-string v2, "camera.gouda.enable_edam"
+
+    aput-object v2, v0, v16
+
+    const-string v2, "camera.gouda.enable_lancet"
+
+    aput-object v2, v0, v17
 
     invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
 
@@ -395,18 +711,128 @@
 
     sput-object v0, LGCamAuxSocGuard;->PORTRAIT_SPLIT_FLAGS:Ljava/util/Set;
 
-    .line 140
-    const-string v0, "camcorder.sm_nf"
+    .line 154
+    new-array v0, v5, [Ljava/lang/String;
 
-    const-string v1, "camcorder.sm_edu_v2"
+    const-string v2, "jupiter_enable"
+
+    aput-object v2, v0, v18
+
+    const-string v2, "camera.unfold_preference"
+
+    aput-object v2, v0, v1
+
+    const-string v2, "camera.debug_default_made_you_look_animation_type"
+
+    aput-object v2, v0, v4
+
+    invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+
+    move-result-object v0
+
+    sput-object v0, LGCamAuxSocGuard;->FOLD_SPLIT_FLAGS:Ljava/util/Set;
+
+    .line 160
+    new-array v0, v8, [Ljava/lang/String;
+
+    const-string v2, "camera.hotshot"
+
+    aput-object v2, v0, v18
+
+    const-string v2, "camera.hotshot_malatao"
+
+    aput-object v2, v0, v1
+
+    const-string v2, "camera.hotshot_malatao_totem"
+
+    aput-object v2, v0, v4
+
+    const-string v2, "camera.hotshot_malatao_totem_non_tb"
+
+    aput-object v2, v0, v5
+
+    const-string v2, "camera.hotshot_malatao_loden"
+
+    aput-object v2, v0, v6
+
+    const-string v2, "camera.hotshot_cheiron"
+
+    aput-object v2, v0, v7
+
+    invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+
+    move-result-object v0
+
+    sput-object v0, LGCamAuxSocGuard;->HOTSHOT_SPLIT_FLAGS:Ljava/util/Set;
+
+    .line 169
+    new-array v0, v7, [Ljava/lang/String;
+
+    const-string v2, "camera.raw_mode"
+
+    aput-object v2, v0, v18
+
+    const-string v2, "camera.enable_raw_setting"
+
+    aput-object v2, v0, v1
+
+    const-string v2, "enable_camera_raw_folder_burst"
+
+    aput-object v2, v0, v4
+
+    const-string v2, "camera.lobster.default"
+
+    aput-object v2, v0, v5
+
+    const-string v2, "camera.crawfish_enabled"
+
+    aput-object v2, v0, v6
+
+    invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+
+    move-result-object v0
+
+    sput-object v0, LGCamAuxSocGuard;->RAW_FALLBACK_FLAGS:Ljava/util/Set;
+
+    .line 177
+    new-array v0, v5, [Ljava/lang/String;
+
+    const-string v2, "camera.ark_focus_available"
+
+    aput-object v2, v0, v18
+
+    const-string v2, "camera.ark_shutter_speed_available"
+
+    aput-object v2, v0, v1
+
+    const-string v2, "camera.ark_ISO_available"
+
+    aput-object v2, v0, v4
+
+    invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
+
+    move-result-object v0
+
+    sput-object v0, LGCamAuxSocGuard;->MANUAL_SENSOR_FLAGS:Ljava/util/Set;
+
+    .line 183
+    new-array v0, v6, [Ljava/lang/String;
 
     const-string v2, "camcorder.sm"
 
-    const-string v3, "camcorder.sm_r"
+    aput-object v2, v0, v18
 
-    filled-new-array {v2, v3, v0, v1}, [Ljava/lang/String;
+    const-string v2, "camcorder.sm_r"
 
-    move-result-object v0
+    aput-object v2, v0, v1
+
+    const-string v2, "camcorder.sm_nf"
+
+    aput-object v2, v0, v4
+
+    const-string v2, "camcorder.sm_edu_v2"
+
+    aput-object v2, v0, v5
 
     invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
 
@@ -414,22 +840,32 @@
 
     sput-object v0, LGCamAuxSocGuard;->SPEECH_SPLIT_FLAGS:Ljava/util/Set;
 
-    .line 147
-    const-string v5, "camera.familiar_faces_v2"
+    .line 190
+    new-array v0, v8, [Ljava/lang/String;
 
-    const-string v6, "camera.enable_standalone_ff"
+    const-string v2, "camera.mts_smartcapturenet_enable"
 
-    const-string v1, "camera.mts_smartcapturenet_enable"
+    aput-object v2, v0, v18
 
     const-string v2, "camera.mts_smartcapturenet_2"
 
-    const-string v3, "camera.familiar_faces"
+    aput-object v2, v0, v1
 
-    const-string v4, "camera.familiar_faces_awb"
+    const-string v2, "camera.familiar_faces"
 
-    filled-new-array/range {v1 .. v6}, [Ljava/lang/String;
+    aput-object v2, v0, v4
 
-    move-result-object v0
+    const-string v2, "camera.familiar_faces_awb"
+
+    aput-object v2, v0, v5
+
+    const-string v2, "camera.familiar_faces_v2"
+
+    aput-object v2, v0, v6
+
+    const-string v2, "camera.enable_standalone_ff"
+
+    aput-object v2, v0, v7
 
     invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
 
@@ -437,12 +873,12 @@
 
     sput-object v0, LGCamAuxSocGuard;->SMARTCAPTURE_SPLIT_FLAGS:Ljava/util/Set;
 
-    .line 156
-    const-string v0, "camera.mts_smart_zoom"
+    .line 199
+    new-array v0, v1, [Ljava/lang/String;
 
-    filled-new-array {v0}, [Ljava/lang/String;
+    const-string v2, "camera.mts_smart_zoom"
 
-    move-result-object v0
+    aput-object v2, v0, v18
 
     invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
 
@@ -450,18 +886,24 @@
 
     sput-object v0, LGCamAuxSocGuard;->SMARTZOOM_SPLIT_FLAGS:Ljava/util/Set;
 
-    .line 160
-    const-string v0, "camera.lasagna_long_exposure"
-
-    const-string v1, "camera.lasagna_bottom_layer"
+    .line 203
+    new-array v0, v6, [Ljava/lang/String;
 
     const-string v2, "camera.lasagna"
 
-    const-string v3, "camera.lasagna_action"
+    aput-object v2, v0, v18
 
-    filled-new-array {v2, v3, v0, v1}, [Ljava/lang/String;
+    const-string v2, "camera.lasagna_action"
 
-    move-result-object v0
+    aput-object v2, v0, v1
+
+    const-string v1, "camera.lasagna_long_exposure"
+
+    aput-object v1, v0, v4
+
+    const-string v1, "camera.lasagna_bottom_layer"
+
+    aput-object v1, v0, v5
 
     invoke-static {v0}, LGCamAuxSocGuard;->unmodifiableSet([Ljava/lang/String;)Ljava/util/Set;
 
@@ -475,7 +917,7 @@
 .method private constructor <init>()V
     .locals 0
 
-    .line 173
+    .line 216
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -484,7 +926,7 @@
 .method private static assetExists(Landroid/content/res/AssetManager;Ljava/lang/String;)Z
     .locals 1
 
-    .line 398
+    .line 601
     const/4 v0, 0x0
 
     if-eqz p0, :cond_3
@@ -493,14 +935,14 @@
 
     goto :goto_1
 
-    .line 401
+    .line 604
     :cond_0
     :try_start_0
     invoke-virtual {p0, p1}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
 
     move-result-object p0
 
-    .line 402
+    .line 605
     if-eqz p0, :cond_1
 
     const/4 p1, 0x1
@@ -510,7 +952,7 @@
     :cond_1
     move p1, v0
 
-    .line 403
+    .line 606
     :goto_0
     if-eqz p0, :cond_2
 
@@ -518,18 +960,18 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 402
+    .line 605
     :cond_2
     return p1
 
-    .line 403
+    .line 606
     :catchall_0
     move-exception p0
 
-    .line 404
+    .line 607
     return v0
 
-    .line 399
+    .line 602
     :cond_3
     :goto_1
     return v0
@@ -538,7 +980,7 @@
 .method private static varargs containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
     .locals 4
 
-    .line 385
+    .line 588
     array-length v0, p1
 
     const/4 v1, 0x0
@@ -550,75 +992,75 @@
 
     aget-object v3, p1, v2
 
-    .line 386
+    .line 589
     invoke-virtual {p0, v3}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
     move-result v3
 
     if-eqz v3, :cond_0
 
-    .line 387
+    .line 590
     const/4 p0, 0x1
 
     return p0
 
-    .line 385
+    .line 588
     :cond_0
     add-int/lit8 v2, v2, 0x1
 
     goto :goto_0
 
-    .line 390
+    .line 593
     :cond_1
     return v1
 .end method
 
 .method private static detectSocAndOpenCl()V
-    .locals 37
+    .locals 29
 
-    .line 270
+    .line 333
     const-string v0, "SOC_MANUFACTURER"
 
     invoke-static {v0}, LGCamAuxSocGuard;->readBuildField(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 271
+    .line 334
     const-string v1, "SOC_MODEL"
 
     invoke-static {v1}, LGCamAuxSocGuard;->readBuildField(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
 
-    .line 272
+    .line 335
     const-string v2, "ro.soc.manufacturer"
 
     invoke-static {v2}, LGCamAuxSocGuard;->readSysProp(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
 
-    .line 273
+    .line 336
     const-string v3, "ro.soc.model"
 
     invoke-static {v3}, LGCamAuxSocGuard;->readSysProp(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v3
 
-    .line 274
+    .line 337
     const-string v4, "ro.board.platform"
 
     invoke-static {v4}, LGCamAuxSocGuard;->readSysProp(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v4
 
-    .line 275
+    .line 338
     const-string v5, "ro.mediatek.platform"
 
     invoke-static {v5}, LGCamAuxSocGuard;->readSysProp(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v5
 
-    .line 276
+    .line 339
     sget-object v6, Landroid/os/Build;->HARDWARE:Ljava/lang/String;
 
     const-string v7, ""
@@ -632,7 +1074,7 @@
     :cond_0
     move-object v6, v7
 
-    .line 277
+    .line 340
     :goto_0
     sget-object v8, Landroid/os/Build;->BOARD:Ljava/lang/String;
 
@@ -645,7 +1087,7 @@
     :cond_1
     move-object v8, v7
 
-    .line 278
+    .line 341
     :goto_1
     sget-object v9, Landroid/os/Build;->MANUFACTURER:Ljava/lang/String;
 
@@ -658,7 +1100,7 @@
     :cond_2
     move-object v9, v7
 
-    .line 279
+    .line 342
     :goto_2
     sget-object v10, Landroid/os/Build;->DEVICE:Ljava/lang/String;
 
@@ -666,7 +1108,7 @@
 
     sget-object v7, Landroid/os/Build;->DEVICE:Ljava/lang/String;
 
-    .line 281
+    .line 344
     :cond_3
     new-instance v10, Ljava/lang/StringBuilder;
 
@@ -740,12 +1182,12 @@
 
     sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    .line 282
+    .line 345
     invoke-virtual {v0, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 283
+    .line 346
     invoke-virtual {v0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v1
@@ -760,338 +1202,796 @@
 
     sput-object v1, LGCamAuxSocGuard;->socSignature:Ljava/lang/String;
 
-    .line 285
-    const-string v14, "ripcurrent"
+    .line 348
+    const/4 v1, 0x6
 
-    const-string v15, "laguna"
+    new-array v2, v1, [Ljava/lang/String;
 
-    const-string v10, "tensor"
+    const-string v3, "tensor"
 
-    const-string v11, "gs101"
+    const/4 v8, 0x0
 
-    const-string v12, "gs201"
+    aput-object v3, v2, v8
 
-    const-string v13, "zuma"
+    const-string v3, "gs101"
 
-    filled-new-array/range {v10 .. v15}, [Ljava/lang/String;
+    const/4 v10, 0x1
 
-    move-result-object v1
+    aput-object v3, v2, v10
 
-    invoke-static {v0, v1}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
+    const-string v3, "gs201"
 
-    move-result v1
+    const/4 v11, 0x2
 
-    const/4 v2, 0x0
+    aput-object v3, v2, v11
 
-    const/4 v3, 0x1
+    const-string v3, "zuma"
 
-    if-nez v1, :cond_a
+    const/4 v12, 0x3
 
-    .line 286
-    const-string v1, "google"
+    aput-object v3, v2, v12
 
-    invoke-virtual {v1, v9}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+    const-string v3, "ripcurrent"
 
-    move-result v1
+    const/4 v13, 0x4
 
-    if-eqz v1, :cond_4
+    aput-object v3, v2, v13
 
-    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    const-string v3, "laguna"
 
-    invoke-virtual {v7, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    const/4 v14, 0x5
 
-    move-result-object v1
+    aput-object v3, v2, v14
 
-    const-string v28, "blazer"
+    invoke-static {v0, v2}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
 
-    const-string v29, "rango"
+    move-result v2
 
-    const-string v10, "oriole"
+    if-nez v2, :cond_a
 
-    const-string v11, "raven"
+    .line 349
+    const-string v2, "google"
 
-    const-string v12, "bluejay"
+    invoke-virtual {v2, v9}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
 
-    const-string v13, "panther"
+    move-result v2
 
-    const-string v14, "cheetah"
+    const/16 v15, 0x11
 
-    const-string v15, "lynx"
+    move/from16 v16, v1
 
-    const-string v16, "felix"
+    const/16 v1, 0x14
 
-    const-string v17, "tangorpro"
+    const/16 v17, 0xf
 
-    const-string v18, "shiba"
+    const/16 v18, 0xe
 
-    const-string v19, "husky"
+    const/16 v19, 0xd
 
-    const-string v20, "akita"
+    const/16 v20, 0xc
 
-    const-string v21, "tokay"
+    const/16 v21, 0xb
 
-    const-string v22, "caiman"
+    const/16 v22, 0xa
 
-    const-string v23, "komodo"
+    const/16 v23, 0x9
 
-    const-string v24, "comet"
+    const/16 v24, 0x8
 
-    const-string v25, "tegu"
+    const/16 v25, 0x7
 
-    const-string v26, "frankel"
+    const/16 v26, 0x12
+
+    const/16 v3, 0x10
+
+    if-eqz v2, :cond_4
+
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {v7, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-array v7, v1, [Ljava/lang/String;
+
+    const-string v27, "oriole"
+
+    aput-object v27, v7, v8
+
+    const-string v27, "raven"
+
+    aput-object v27, v7, v10
+
+    const-string v27, "bluejay"
+
+    aput-object v27, v7, v11
+
+    const-string v27, "panther"
+
+    aput-object v27, v7, v12
+
+    const-string v27, "cheetah"
+
+    aput-object v27, v7, v13
+
+    const-string v27, "lynx"
+
+    aput-object v27, v7, v14
+
+    const-string v27, "felix"
+
+    aput-object v27, v7, v16
+
+    const-string v27, "tangorpro"
+
+    aput-object v27, v7, v25
+
+    const-string v27, "shiba"
+
+    aput-object v27, v7, v24
+
+    const-string v27, "husky"
+
+    aput-object v27, v7, v23
+
+    const-string v27, "akita"
+
+    aput-object v27, v7, v22
+
+    const-string v27, "tokay"
+
+    aput-object v27, v7, v21
+
+    const-string v27, "caiman"
+
+    aput-object v27, v7, v20
+
+    const-string v27, "komodo"
+
+    aput-object v27, v7, v19
+
+    const-string v27, "comet"
+
+    aput-object v27, v7, v18
+
+    const-string v27, "tegu"
+
+    aput-object v27, v7, v17
+
+    const-string v27, "frankel"
+
+    aput-object v27, v7, v3
 
     const-string v27, "mustang"
 
-    filled-new-array/range {v10 .. v29}, [Ljava/lang/String;
+    aput-object v27, v7, v15
 
-    move-result-object v7
+    const-string v27, "blazer"
 
-    invoke-static {v1, v7}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
+    aput-object v27, v7, v26
 
-    move-result v1
+    const/16 v27, 0x13
 
-    if-eqz v1, :cond_4
+    const-string v28, "rango"
+
+    aput-object v28, v7, v27
+
+    invoke-static {v2, v7}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_4
 
     goto/16 :goto_5
 
-    .line 291
+    .line 354
     :cond_4
-    const-string v19, "rosemary"
+    new-array v2, v3, [Ljava/lang/String;
 
-    const-string v20, "cannong"
+    const-string v7, "mediatek"
 
-    const-string v10, "mediatek"
+    aput-object v7, v2, v8
 
-    const-string v11, "mtk"
+    const-string v7, "mtk"
 
-    const-string v12, "dimensity"
+    aput-object v7, v2, v10
 
-    const-string v13, "helio"
+    const-string v7, "dimensity"
 
-    const-string v14, "mt6"
+    aput-object v7, v2, v11
 
-    const-string v15, "mt8"
+    const-string v7, "helio"
 
-    const-string v16, "merlin"
+    aput-object v7, v2, v12
 
-    const-string v17, "lancelot"
+    const-string v7, "mt6"
 
-    const-string v18, "begonia"
+    aput-object v7, v2, v13
 
-    filled-new-array/range {v10 .. v20}, [Ljava/lang/String;
+    const-string v7, "mt67"
 
-    move-result-object v1
+    aput-object v7, v2, v14
 
-    invoke-static {v0, v1}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
+    const-string v7, "mt68"
 
-    move-result v1
+    aput-object v7, v2, v16
 
-    if-nez v1, :cond_9
+    const-string v7, "mt69"
 
-    .line 293
+    aput-object v7, v2, v25
+
+    const-string v7, "mt8"
+
+    aput-object v7, v2, v24
+
+    const-string v7, "k68"
+
+    aput-object v7, v2, v23
+
+    const-string v7, "k69"
+
+    aput-object v7, v2, v22
+
+    const-string v7, "merlin"
+
+    aput-object v7, v2, v21
+
+    const-string v7, "lancelot"
+
+    aput-object v7, v2, v20
+
+    const-string v7, "begonia"
+
+    aput-object v7, v2, v19
+
+    const-string v7, "rosemary"
+
+    aput-object v7, v2, v18
+
+    const-string v7, "cannong"
+
+    aput-object v7, v2, v17
+
+    invoke-static {v0, v2}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_9
+
+    .line 357
     invoke-virtual {v5}, Ljava/lang/String;->isEmpty()Z
 
-    move-result v1
+    move-result v2
 
-    if-eqz v1, :cond_9
+    if-eqz v2, :cond_9
 
-    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    .line 294
-    invoke-virtual {v4, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    .line 358
+    invoke-virtual {v4, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v2
 
     const-string v4, "k6"
 
-    invoke-static {v1, v4}, LGCamAuxSocGuard;->startsWordPrefix(Ljava/lang/String;Ljava/lang/String;)Z
+    invoke-static {v2, v4}, LGCamAuxSocGuard;->startsWordPrefix(Ljava/lang/String;Ljava/lang/String;)Z
 
-    move-result v1
+    move-result v2
 
-    if-nez v1, :cond_9
+    if-nez v2, :cond_9
 
-    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
 
-    .line 295
-    invoke-virtual {v6, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    .line 359
+    invoke-virtual {v6, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
-    move-result-object v1
+    move-result-object v2
 
     const-string v4, "mt"
 
-    invoke-static {v1, v4}, LGCamAuxSocGuard;->startsWordPrefix(Ljava/lang/String;Ljava/lang/String;)Z
+    invoke-static {v2, v4}, LGCamAuxSocGuard;->startsWordPrefix(Ljava/lang/String;Ljava/lang/String;)Z
 
-    move-result v1
+    move-result v2
 
-    if-eqz v1, :cond_5
+    if-eqz v2, :cond_5
 
     goto/16 :goto_4
 
-    .line 297
+    .line 361
     :cond_5
-    const-string v1, "samsungexynos"
+    const/16 v2, 0x17
+
+    new-array v2, v2, [Ljava/lang/String;
+
+    const-string v4, "exynos"
+
+    aput-object v4, v2, v8
+
+    const-string v4, "s5e"
+
+    aput-object v4, v2, v10
+
+    const-string v4, "samsungexynos"
+
+    aput-object v4, v2, v11
 
     const-string v4, "erd"
 
-    const-string v5, "exynos"
+    aput-object v4, v2, v12
 
-    const-string v6, "s5e"
+    const-string v4, "exynos9825"
 
-    filled-new-array {v5, v6, v1, v4}, [Ljava/lang/String;
+    aput-object v4, v2, v13
 
-    move-result-object v1
+    const-string v4, "exynos990"
 
-    invoke-static {v0, v1}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
+    aput-object v4, v2, v14
 
-    move-result v1
+    const-string v4, "exynos2100"
 
-    if-nez v1, :cond_8
+    aput-object v4, v2, v16
 
-    sget-object v1, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+    const-string v4, "exynos2200"
 
-    .line 298
-    invoke-virtual {v9, v1}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    aput-object v4, v2, v25
 
-    move-result-object v1
+    const-string v4, "exynos2400"
+
+    aput-object v4, v2, v24
+
+    const-string v4, "exynos2500"
+
+    aput-object v4, v2, v23
+
+    const-string v4, "exynos1280"
+
+    aput-object v4, v2, v22
+
+    const-string v4, "exynos1380"
+
+    aput-object v4, v2, v21
+
+    const-string v4, "exynos1480"
+
+    aput-object v4, v2, v20
+
+    const-string v4, "exynos1580"
+
+    aput-object v4, v2, v19
+
+    const-string v4, "s5e8825"
+
+    aput-object v4, v2, v18
+
+    const-string v4, "s5e8835"
+
+    aput-object v4, v2, v17
+
+    const-string v4, "s5e8845"
+
+    aput-object v4, v2, v3
+
+    const-string v4, "s5e8855"
+
+    aput-object v4, v2, v15
+
+    const-string v4, "s5e9925"
+
+    aput-object v4, v2, v26
+
+    const/16 v4, 0x13
+
+    const-string v5, "s5e9945"
+
+    aput-object v5, v2, v4
+
+    const-string v4, "universal9825"
+
+    aput-object v4, v2, v1
+
+    const/16 v4, 0x15
+
+    const-string v5, "universal990"
+
+    aput-object v5, v2, v4
+
+    const/16 v4, 0x16
+
+    const-string v5, "universal2100"
+
+    aput-object v5, v2, v4
+
+    invoke-static {v0, v2}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_8
+
+    sget-object v2, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    .line 366
+    invoke-virtual {v9, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object v2
 
     const-string v4, "samsung"
 
-    invoke-virtual {v1, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
+    invoke-virtual {v2, v4}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
 
-    move-result v1
+    move-result v2
 
-    if-eqz v1, :cond_6
+    if-eqz v2, :cond_6
 
-    const-string v1, "universal"
+    new-array v2, v11, [Ljava/lang/String;
 
-    filled-new-array {v1, v5}, [Ljava/lang/String;
+    const-string v4, "universal"
 
-    move-result-object v1
+    aput-object v4, v2, v8
 
-    .line 299
-    invoke-static {v0, v1}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
+    const-string v4, "exynos"
 
-    move-result v1
+    aput-object v4, v2, v10
 
-    if-eqz v1, :cond_6
+    .line 367
+    invoke-static {v0, v2}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
 
-    goto :goto_3
+    move-result v2
 
-    .line 301
+    if-eqz v2, :cond_6
+
+    goto/16 :goto_3
+
+    .line 369
     :cond_6
-    const-string v35, "matrix"
+    const/16 v2, 0x3a
 
-    const-string v36, "volcano"
+    new-array v2, v2, [Ljava/lang/String;
 
     const-string v4, "qti"
 
-    const-string v5, "qualcomm"
+    aput-object v4, v2, v8
 
-    const-string v6, "qcom"
+    const-string v4, "qualcomm"
 
-    const-string v7, "snapdragon"
+    aput-object v4, v2, v10
 
-    const-string v8, "msm"
+    const-string v4, "qcom"
 
-    const-string v9, "sdm"
+    aput-object v4, v2, v11
 
-    const-string v10, "sm4"
+    const-string v4, "snapdragon"
 
-    const-string v11, "sm6"
+    aput-object v4, v2, v12
 
-    const-string v12, "sm7"
+    const-string v4, "msm"
 
-    const-string v13, "sm8"
+    aput-object v4, v2, v13
 
-    const-string v14, "lahaina"
+    const-string v4, "sdm"
 
-    const-string v15, "taro"
+    aput-object v4, v2, v14
 
-    const-string v16, "cape"
+    const-string v4, "sm4"
 
-    const-string v17, "kalama"
+    aput-object v4, v2, v16
 
-    const-string v18, "pineapple"
+    const-string v4, "sm6"
 
-    const-string v19, "sun"
+    aput-object v4, v2, v25
 
-    const-string v20, "cliffs"
+    const-string v4, "sm7"
 
-    const-string v21, "crow"
+    aput-object v4, v2, v24
 
-    const-string v22, "kodiak"
+    const-string v4, "sm8"
 
-    const-string v23, "holi"
+    aput-object v4, v2, v23
 
-    const-string v24, "bengal"
+    const-string v4, "sm6150"
 
-    const-string v25, "khaje"
+    aput-object v4, v2, v22
 
-    const-string v26, "trinket"
+    const-string v4, "sm7125"
 
-    const-string v27, "atoll"
+    aput-object v4, v2, v21
 
-    const-string v28, "kona"
+    const-string v4, "sm7150"
 
-    const-string v29, "lito"
+    aput-object v4, v2, v20
 
-    const-string v30, "lagoon"
+    const-string v4, "sm7225"
 
-    const-string v31, "waipio"
+    aput-object v4, v2, v19
 
-    const-string v32, "garnet"
+    const-string v4, "sm7250"
 
-    const-string v33, "parakeet"
+    aput-object v4, v2, v18
 
-    const-string v34, "pitti"
+    const-string v4, "sm7325"
 
-    filled-new-array/range {v4 .. v36}, [Ljava/lang/String;
+    aput-object v4, v2, v17
 
-    move-result-object v1
+    const-string v4, "sm7450"
 
-    invoke-static {v0, v1}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
+    aput-object v4, v2, v3
+
+    const-string v3, "sm7475"
+
+    aput-object v3, v2, v15
+
+    const-string v3, "sm7550"
+
+    aput-object v3, v2, v26
+
+    const/16 v3, 0x13
+
+    const-string v4, "sm7635"
+
+    aput-object v4, v2, v3
+
+    const-string v3, "sm8250"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x15
+
+    const-string v3, "sm8350"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x16
+
+    const-string v3, "sm8450"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x17
+
+    const-string v3, "sm8475"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x18
+
+    const-string v3, "sm8550"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x19
+
+    const-string v3, "sm8650"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x1a
+
+    const-string v3, "sm8750"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x1b
+
+    const-string v3, "lahaina"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x1c
+
+    const-string v3, "taro"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x1d
+
+    const-string v3, "cape"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x1e
+
+    const-string v3, "kalama"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x1f
+
+    const-string v3, "pineapple"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x20
+
+    const-string v3, "sun"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x21
+
+    const-string v3, "cliffs"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x22
+
+    const-string v3, "pakala"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x23
+
+    const-string v3, "yupik"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x24
+
+    const-string v3, "ukee"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x25
+
+    const-string v3, "blair"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x26
+
+    const-string v3, "parrot"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x27
+
+    const-string v3, "ravelin"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x28
+
+    const-string v3, "lanai"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x29
+
+    const-string v3, "pine"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x2a
+
+    const-string v3, "crow"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x2b
+
+    const-string v3, "kodiak"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x2c
+
+    const-string v3, "holi"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x2d
+
+    const-string v3, "bengal"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x2e
+
+    const-string v3, "khaje"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x2f
+
+    const-string v3, "trinket"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x30
+
+    const-string v3, "atoll"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x31
+
+    const-string v3, "kona"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x32
+
+    const-string v3, "lito"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x33
+
+    const-string v3, "lagoon"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x34
+
+    const-string v3, "waipio"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x35
+
+    const-string v3, "garnet"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x36
+
+    const-string v3, "parakeet"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x37
+
+    const-string v3, "pitti"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x38
+
+    const-string v3, "matrix"
+
+    aput-object v3, v2, v1
+
+    const/16 v1, 0x39
+
+    const-string v3, "volcano"
+
+    aput-object v3, v2, v1
+
+    invoke-static {v0, v2}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
 
     move-result v0
 
     if-eqz v0, :cond_7
 
-    .line 307
-    const/4 v0, 0x4
-
-    sput v0, LGCamAuxSocGuard;->socVendor:I
+    .line 378
+    sput v13, LGCamAuxSocGuard;->socVendor:I
 
     goto :goto_6
 
-    .line 309
+    .line 380
     :cond_7
-    sput v2, LGCamAuxSocGuard;->socVendor:I
+    sput v8, LGCamAuxSocGuard;->socVendor:I
 
     goto :goto_6
 
-    .line 300
+    .line 368
     :cond_8
     :goto_3
-    const/4 v0, 0x2
-
-    sput v0, LGCamAuxSocGuard;->socVendor:I
+    sput v11, LGCamAuxSocGuard;->socVendor:I
 
     goto :goto_6
 
-    .line 296
+    .line 360
     :cond_9
     :goto_4
-    sput v3, LGCamAuxSocGuard;->socVendor:I
+    sput v10, LGCamAuxSocGuard;->socVendor:I
 
     goto :goto_6
 
-    .line 290
+    .line 353
     :cond_a
     :goto_5
-    const/4 v0, 0x3
+    sput v12, LGCamAuxSocGuard;->socVendor:I
 
-    sput v0, LGCamAuxSocGuard;->socVendor:I
-
-    .line 312
+    .line 383
     :goto_6
     new-instance v0, Ljava/io/File;
 
@@ -1111,7 +2011,7 @@
 
     invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 313
+    .line 384
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -1124,7 +2024,7 @@
 
     invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
 
-    .line 314
+    .line 385
     invoke-virtual {v0}, Ljava/io/File;->exists()Z
 
     move-result v0
@@ -1132,45 +2032,240 @@
     if-eqz v0, :cond_c
 
     :cond_b
-    move v2, v3
+    move v8, v10
 
     :cond_c
-    sput-boolean v2, LGCamAuxSocGuard;->hasVendorOpenCl:Z
+    sput-boolean v8, LGCamAuxSocGuard;->hasVendorOpenCl:Z
 
-    .line 315
+    .line 386
     return-void
 .end method
 
 .method private static ensureInit()V
     .locals 1
 
-    .line 204
+    .line 255
     sget-boolean v0, LGCamAuxSocGuard;->socInitialized:Z
 
     if-eqz v0, :cond_0
 
     sget-boolean v0, LGCamAuxSocGuard;->assetsChecked:Z
 
+    if-eqz v0, :cond_0
+
+    sget-boolean v0, LGCamAuxSocGuard;->camera2Probed:Z
+
     if-nez v0, :cond_1
 
-    .line 205
+    .line 256
     :cond_0
     sget-object v0, LGCamAuxSocGuard;->cachedContext:Landroid/content/Context;
 
     invoke-static {v0}, LGCamAuxSocGuard;->init(Landroid/content/Context;)V
 
-    .line 207
+    .line 258
     :cond_1
+    return-void
+.end method
+
+.method static evaluateRearCharacteristics(Landroid/hardware/camera2/CameraCharacteristics;)V
+    .locals 9
+
+    .line 465
+    if-nez p0, :cond_0
+
+    .line 466
+    return-void
+
+    .line 468
+    :cond_0
+    sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->INFO_SUPPORTED_HARDWARE_LEVEL:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+    invoke-virtual {p0, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Integer;
+
+    .line 469
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_3
+
+    .line 470
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v3
+
+    if-eqz v3, :cond_2
+
+    .line 471
+    invoke-virtual {v0}, Ljava/lang/Integer;->intValue()I
+
+    move-result v0
+
+    const/4 v3, 0x2
+
+    if-ne v0, v3, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    move v0, v2
+
+    goto :goto_1
+
+    :cond_2
+    :goto_0
+    move v0, v1
+
+    :goto_1
+    sput-boolean v0, LGCamAuxSocGuard;->isLimitedHardware:Z
+
+    .line 474
+    :cond_3
+    sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->REQUEST_AVAILABLE_CAPABILITIES:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+    invoke-virtual {p0, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, [I
+
+    .line 475
+    nop
+
+    .line 476
+    nop
+
+    .line 477
+    if-eqz v0, :cond_6
+
+    .line 478
+    array-length v3, v0
+
+    move v4, v2
+
+    move v5, v4
+
+    move v6, v5
+
+    :goto_2
+    if-ge v4, v3, :cond_7
+
+    aget v7, v0, v4
+
+    .line 479
+    const/4 v8, 0x3
+
+    if-ne v7, v8, :cond_4
+
+    .line 480
+    move v5, v1
+
+    goto :goto_3
+
+    .line 481
+    :cond_4
+    if-ne v7, v1, :cond_5
+
+    .line 482
+    move v6, v1
+
+    .line 478
+    :cond_5
+    :goto_3
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_2
+
+    .line 477
+    :cond_6
+    move v5, v2
+
+    move v6, v5
+
+    .line 486
+    :cond_7
+    nop
+
+    .line 487
+    if-eqz v5, :cond_a
+
+    .line 488
+    sget-object v0, Landroid/hardware/camera2/CameraCharacteristics;->SCALER_STREAM_CONFIGURATION_MAP:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+    invoke-virtual {p0, v0}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/hardware/camera2/params/StreamConfigurationMap;
+
+    .line 489
+    if-eqz p0, :cond_8
+
+    const/16 v0, 0x20
+
+    invoke-virtual {p0, v0}, Landroid/hardware/camera2/params/StreamConfigurationMap;->getOutputSizes(I)[Landroid/util/Size;
+
+    move-result-object p0
+
+    goto :goto_4
+
+    :cond_8
+    const/4 p0, 0x0
+
+    .line 490
+    :goto_4
+    if-eqz p0, :cond_9
+
+    array-length p0, p0
+
+    if-lez p0, :cond_9
+
+    move p0, v1
+
+    goto :goto_5
+
+    :cond_9
+    move p0, v2
+
+    goto :goto_5
+
+    .line 487
+    :cond_a
+    move p0, v2
+
+    .line 492
+    :goto_5
+    if-eqz v5, :cond_b
+
+    if-eqz p0, :cond_b
+
+    goto :goto_6
+
+    :cond_b
+    move v1, v2
+
+    :goto_6
+    sput-boolean v1, LGCamAuxSocGuard;->hasRearRawSensor:Z
+
+    .line 493
+    sput-boolean v6, LGCamAuxSocGuard;->hasManualSensor:Z
+
+    .line 494
     return-void
 .end method
 
 .method public static getSocVendor()I
     .locals 1
 
-    .line 210
+    .line 261
     invoke-static {}, LGCamAuxSocGuard;->ensureInit()V
 
-    .line 211
+    .line 262
     sget v0, LGCamAuxSocGuard;->socVendor:I
 
     return v0
@@ -1183,7 +2278,7 @@
 
     monitor-enter v0
 
-    .line 177
+    .line 220
     :try_start_0
     sget-boolean v1, LGCamAuxSocGuard;->socInitialized:Z
 
@@ -1191,13 +2286,13 @@
 
     if-nez v1, :cond_0
 
-    .line 178
+    .line 221
     invoke-static {}, LGCamAuxSocGuard;->detectSocAndOpenCl()V
 
-    .line 179
+    .line 222
     sput-boolean v2, LGCamAuxSocGuard;->socInitialized:Z
 
-    .line 181
+    .line 224
     :cond_0
     if-eqz p0, :cond_2
 
@@ -1205,12 +2300,12 @@
 
     if-nez v1, :cond_2
 
-    .line 182
+    .line 225
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v1
 
-    .line 183
+    .line 226
     if-eqz v1, :cond_1
 
     move-object p0, v1
@@ -1218,7 +2313,7 @@
     :cond_1
     sput-object p0, LGCamAuxSocGuard;->cachedContext:Landroid/content/Context;
 
-    .line 185
+    .line 228
     :cond_2
     sget-object p0, LGCamAuxSocGuard;->cachedContext:Landroid/content/Context;
 
@@ -1233,7 +2328,7 @@
 
     move-result-object p0
 
-    .line 186
+    .line 229
     :goto_0
     if-eqz p0, :cond_4
 
@@ -1241,16 +2336,19 @@
 
     if-nez v1, :cond_4
 
-    .line 187
+    .line 230
     sput-object p0, LGCamAuxSocGuard;->cachedContext:Landroid/content/Context;
 
-    .line 188
+    .line 231
     invoke-static {p0}, LGCamAuxSocGuard;->probeMemoryAndSplits(Landroid/content/Context;)V
 
-    .line 189
+    .line 232
     sput-boolean v2, LGCamAuxSocGuard;->assetsChecked:Z
 
-    .line 190
+    .line 233
+    invoke-static {p0}, LGCamAuxSocGuard;->probeCamera2Capabilities(Landroid/content/Context;)V
+
+    .line 234
     const-string p0, "GCamAux"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1309,7 +2407,43 @@
 
     move-result-object v1
 
-    const-string v2, " splits[portrait="
+    const-string v2, " cam2[raw="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sget-boolean v2, LGCamAuxSocGuard;->hasRearRawSensor:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ",manual="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sget-boolean v2, LGCamAuxSocGuard;->hasManualSensor:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ",limited="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sget-boolean v2, LGCamAuxSocGuard;->isLimitedHardware:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, "] splits[portrait="
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1381,6 +2515,30 @@
 
     move-result-object v1
 
+    const-string v2, ",fold="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sget-boolean v2, LGCamAuxSocGuard;->hasMadeYouLook:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    const-string v2, ",hotshot="
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    sget-boolean v2, LGCamAuxSocGuard;->hasHotshot:Z
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Z)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
     const-string v2, "]"
 
     invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
@@ -1392,16 +2550,30 @@
     move-result-object v1
 
     invoke-static {p0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    goto :goto_1
+
+    .line 249
+    :cond_4
+    if-eqz p0, :cond_5
+
+    sget-boolean v1, LGCamAuxSocGuard;->camera2Probed:Z
+
+    if-nez v1, :cond_5
+
+    .line 250
+    invoke-static {p0}, LGCamAuxSocGuard;->probeCamera2Capabilities(Landroid/content/Context;)V
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 201
-    :cond_4
+    .line 252
+    :cond_5
+    :goto_1
     monitor-exit v0
 
     return-void
 
-    .line 176
+    .line 219
     :catchall_0
     move-exception p0
 
@@ -1413,13 +2585,297 @@
     throw p0
 .end method
 
+.method public static isAuxCameraSafe(Landroid/hardware/camera2/CameraCharacteristics;Ljava/lang/String;Z)Z
+    .locals 13
+
+    .line 501
+    const/4 v0, 0x1
+
+    if-eqz p2, :cond_0
+
+    .line 502
+    return v0
+
+    .line 504
+    :cond_0
+    const/4 p2, 0x0
+
+    if-nez p0, :cond_1
+
+    .line 505
+    return p2
+
+    .line 508
+    :cond_1
+    :try_start_0
+    sget-object v1, Landroid/hardware/camera2/CameraCharacteristics;->INFO_SUPPORTED_HARDWARE_LEVEL:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+    invoke-virtual {p0, v1}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/Integer;
+
+    .line 509
+    const/4 v2, 0x2
+
+    if-eqz v1, :cond_2
+
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+
+    move-result v3
+
+    if-ne v3, v2, :cond_2
+
+    .line 510
+    return p2
+
+    .line 512
+    :cond_2
+    sget-object v3, Landroid/hardware/camera2/CameraCharacteristics;->SENSOR_INFO_COLOR_FILTER_ARRANGEMENT:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+    invoke-virtual {p0, v3}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/lang/Integer;
+
+    .line 513
+    const/4 v4, 0x5
+
+    if-eqz v3, :cond_4
+
+    invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
+
+    move-result v5
+
+    if-eq v5, v4, :cond_3
+
+    invoke-virtual {v3}, Ljava/lang/Integer;->intValue()I
+
+    move-result v3
+
+    const/4 v5, 0x6
+
+    if-ne v3, v5, :cond_4
+
+    .line 514
+    :cond_3
+    return p2
+
+    .line 516
+    :cond_4
+    sget-object v3, Landroid/hardware/camera2/CameraCharacteristics;->SCALER_STREAM_CONFIGURATION_MAP:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+    invoke-virtual {p0, v3}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/hardware/camera2/params/StreamConfigurationMap;
+
+    .line 517
+    if-eqz p0, :cond_5
+
+    const/16 v3, 0x100
+
+    invoke-virtual {p0, v3}, Landroid/hardware/camera2/params/StreamConfigurationMap;->getOutputSizes(I)[Landroid/util/Size;
+
+    move-result-object p0
+
+    goto :goto_0
+
+    :cond_5
+    const/4 p0, 0x0
+
+    .line 518
+    :goto_0
+    nop
+
+    .line 519
+    const-wide/16 v5, 0x0
+
+    if-eqz p0, :cond_7
+
+    .line 520
+    array-length v3, p0
+
+    move v7, p2
+
+    :goto_1
+    if-ge v7, v3, :cond_7
+
+    aget-object v8, p0, v7
+
+    .line 521
+    if-eqz v8, :cond_6
+
+    .line 522
+    invoke-virtual {v8}, Landroid/util/Size;->getWidth()I
+
+    move-result v9
+
+    int-to-long v9, v9
+
+    invoke-virtual {v8}, Landroid/util/Size;->getHeight()I
+
+    move-result v8
+
+    int-to-long v11, v8
+
+    mul-long/2addr v9, v11
+
+    .line 523
+    cmp-long v8, v9, v5
+
+    if-lez v8, :cond_6
+
+    .line 524
+    move-wide v5, v9
+
+    .line 520
+    :cond_6
+    add-int/lit8 v7, v7, 0x1
+
+    goto :goto_1
+
+    .line 529
+    :cond_7
+    const-wide/32 v7, 0x3567e0
+
+    cmp-long p0, v5, v7
+
+    if-gez p0, :cond_8
+
+    .line 530
+    return p2
+
+    .line 532
+    :cond_8
+    sget-object p0, Landroid/os/Build;->MANUFACTURER:Ljava/lang/String;
+
+    if-eqz p0, :cond_9
+
+    sget-object p0, Landroid/os/Build;->MANUFACTURER:Ljava/lang/String;
+
+    sget-object v3, Ljava/util/Locale;->ROOT:Ljava/util/Locale;
+
+    invoke-virtual {p0, v3}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+
+    move-result-object p0
+
+    goto :goto_2
+
+    :cond_9
+    const-string p0, ""
+
+    .line 533
+    :goto_2
+    const/4 v3, 0x4
+
+    new-array v3, v3, [Ljava/lang/String;
+
+    const-string v5, "samsung"
+
+    aput-object v5, v3, p2
+
+    const-string v5, "oppo"
+
+    aput-object v5, v3, v0
+
+    const-string v5, "oneplus"
+
+    aput-object v5, v3, v2
+
+    const-string v2, "realme"
+
+    const/4 v5, 0x3
+
+    aput-object v2, v3, v5
+
+    invoke-static {p0, v3}, LGCamAuxSocGuard;->containsAny(Ljava/lang/String;[Ljava/lang/String;)Z
+
+    move-result p0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-eqz p0, :cond_d
+
+    if-eqz p1, :cond_d
+
+    .line 535
+    :try_start_1
+    invoke-virtual {p1}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result p0
+
+    .line 536
+    if-lt p0, v4, :cond_c
+
+    .line 537
+    if-eqz v1, :cond_b
+
+    .line 538
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p0
+
+    if-eq p0, v0, :cond_a
+
+    .line 539
+    invoke-virtual {v1}, Ljava/lang/Integer;->intValue()I
+
+    move-result p0
+    :try_end_1
+    .catch Ljava/lang/NumberFormatException; {:try_start_1 .. :try_end_1} :catch_0
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    if-ne p0, v5, :cond_b
+
+    :cond_a
+    move p0, v0
+
+    goto :goto_3
+
+    :cond_b
+    move p0, p2
+
+    .line 540
+    :goto_3
+    if-nez p0, :cond_c
+
+    .line 541
+    return p2
+
+    .line 544
+    :catch_0
+    move-exception p0
+
+    :cond_c
+    nop
+
+    .line 546
+    :cond_d
+    return v0
+
+    .line 547
+    :catchall_0
+    move-exception p0
+
+    .line 548
+    return p2
+.end method
+
 .method public static isCpuGpuGuardActive()Z
     .locals 3
 
-    .line 215
+    .line 266
     invoke-static {}, LGCamAuxSocGuard;->ensureInit()V
 
-    .line 216
+    .line 267
     sget v0, LGCamAuxSocGuard;->socVendor:I
 
     const/4 v1, 0x3
@@ -1428,10 +2884,10 @@
 
     if-ne v0, v1, :cond_0
 
-    .line 217
+    .line 268
     return v2
 
-    .line 219
+    .line 270
     :cond_0
     sget v0, LGCamAuxSocGuard;->socVendor:I
 
@@ -1445,7 +2901,11 @@
 
     sget-boolean v0, LGCamAuxSocGuard;->hasVendorOpenCl:Z
 
-    if-nez v0, :cond_2
+    if-eqz v0, :cond_1
+
+    sget-boolean v0, LGCamAuxSocGuard;->isLimitedHardware:Z
+
+    if-eqz v0, :cond_2
 
     :cond_1
     const/4 v2, 0x1
@@ -1457,20 +2917,20 @@
 .method private static libExists(Landroid/content/Context;Ljava/lang/String;)Z
     .locals 1
 
-    .line 410
+    .line 613
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationInfo()Landroid/content/pm/ApplicationInfo;
 
     move-result-object p0
 
-    .line 411
+    .line 614
     if-eqz p0, :cond_0
 
     iget-object v0, p0, Landroid/content/pm/ApplicationInfo;->nativeLibraryDir:Ljava/lang/String;
 
     if-eqz v0, :cond_0
 
-    .line 412
+    .line 615
     new-instance v0, Ljava/io/File;
 
     iget-object p0, p0, Landroid/content/pm/ApplicationInfo;->nativeLibraryDir:Ljava/lang/String;
@@ -1485,14 +2945,14 @@
 
     return p0
 
-    .line 414
+    .line 617
     :catchall_0
     move-exception p0
 
     :cond_0
     nop
 
-    .line 415
+    .line 618
     const/4 p0, 0x0
 
     return p0
@@ -1501,19 +2961,19 @@
 .method public static overrideFlag(Ljava/lang/String;)I
     .locals 4
 
-    .line 227
+    .line 278
     const/4 v0, -0x1
 
     if-nez p0, :cond_0
 
-    .line 228
+    .line 279
     return v0
 
-    .line 230
+    .line 281
     :cond_0
     invoke-static {}, LGCamAuxSocGuard;->ensureInit()V
 
-    .line 232
+    .line 283
     sget-boolean v1, LGCamAuxSocGuard;->hasPortraitModels:Z
 
     const/4 v2, 0x0
@@ -1528,16 +2988,16 @@
 
     if-eqz v1, :cond_1
 
-    .line 233
+    .line 284
     return v2
 
-    .line 235
+    .line 286
     :cond_1
-    sget-boolean v1, LGCamAuxSocGuard;->hasSpeechEnhancer:Z
+    sget-boolean v1, LGCamAuxSocGuard;->hasMadeYouLook:Z
 
     if-nez v1, :cond_2
 
-    sget-object v1, LGCamAuxSocGuard;->SPEECH_SPLIT_FLAGS:Ljava/util/Set;
+    sget-object v1, LGCamAuxSocGuard;->FOLD_SPLIT_FLAGS:Ljava/util/Set;
 
     invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
@@ -1545,16 +3005,16 @@
 
     if-eqz v1, :cond_2
 
-    .line 236
+    .line 287
     return v2
 
-    .line 238
+    .line 289
     :cond_2
-    sget-boolean v1, LGCamAuxSocGuard;->hasSmartCapture:Z
+    sget-boolean v1, LGCamAuxSocGuard;->hasHotshot:Z
 
     if-nez v1, :cond_3
 
-    sget-object v1, LGCamAuxSocGuard;->SMARTCAPTURE_SPLIT_FLAGS:Ljava/util/Set;
+    sget-object v1, LGCamAuxSocGuard;->HOTSHOT_SPLIT_FLAGS:Ljava/util/Set;
 
     invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
@@ -1562,16 +3022,16 @@
 
     if-eqz v1, :cond_3
 
-    .line 239
+    .line 290
     return v2
 
-    .line 241
+    .line 292
     :cond_3
-    sget-boolean v1, LGCamAuxSocGuard;->hasSmartZoom:Z
+    sget-boolean v1, LGCamAuxSocGuard;->hasSpeechEnhancer:Z
 
     if-nez v1, :cond_4
 
-    sget-object v1, LGCamAuxSocGuard;->SMARTZOOM_SPLIT_FLAGS:Ljava/util/Set;
+    sget-object v1, LGCamAuxSocGuard;->SPEECH_SPLIT_FLAGS:Ljava/util/Set;
 
     invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
@@ -1579,16 +3039,16 @@
 
     if-eqz v1, :cond_4
 
-    .line 242
+    .line 293
     return v2
 
-    .line 244
+    .line 295
     :cond_4
-    sget-boolean v1, LGCamAuxSocGuard;->hasMotionBlur:Z
+    sget-boolean v1, LGCamAuxSocGuard;->hasSmartCapture:Z
 
     if-nez v1, :cond_5
 
-    sget-object v1, LGCamAuxSocGuard;->MOTIONBLUR_SPLIT_FLAGS:Ljava/util/Set;
+    sget-object v1, LGCamAuxSocGuard;->SMARTCAPTURE_SPLIT_FLAGS:Ljava/util/Set;
 
     invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
@@ -1596,14 +3056,48 @@
 
     if-eqz v1, :cond_5
 
-    .line 245
+    .line 296
     return v2
 
-    .line 247
+    .line 298
     :cond_5
-    sget-boolean v1, LGCamAuxSocGuard;->hasDeepRestore:Z
+    sget-boolean v1, LGCamAuxSocGuard;->hasSmartZoom:Z
 
     if-nez v1, :cond_6
+
+    sget-object v1, LGCamAuxSocGuard;->SMARTZOOM_SPLIT_FLAGS:Ljava/util/Set;
+
+    invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_6
+
+    .line 299
+    return v2
+
+    .line 301
+    :cond_6
+    sget-boolean v1, LGCamAuxSocGuard;->hasMotionBlur:Z
+
+    if-nez v1, :cond_7
+
+    sget-object v1, LGCamAuxSocGuard;->MOTIONBLUR_SPLIT_FLAGS:Ljava/util/Set;
+
+    invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_7
+
+    .line 302
+    return v2
+
+    .line 304
+    :cond_7
+    sget-boolean v1, LGCamAuxSocGuard;->hasDeepRestore:Z
+
+    if-nez v1, :cond_8
 
     const-string v1, "camera.face_db"
 
@@ -1611,38 +3105,18 @@
 
     move-result v1
 
-    if-eqz v1, :cond_6
-
-    .line 248
-    return v2
-
-    .line 251
-    :cond_6
-    sget v1, LGCamAuxSocGuard;->socVendor:I
-
-    const/4 v3, 0x3
-
-    if-ne v1, v3, :cond_7
-
-    .line 252
-    return v0
-
-    .line 254
-    :cond_7
-    sget-object v1, LGCamAuxSocGuard;->NON_TENSOR_FALSE:Ljava/util/Set;
-
-    invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
-
-    move-result v1
-
     if-eqz v1, :cond_8
 
-    .line 255
+    .line 305
     return v2
 
-    .line 257
+    .line 307
     :cond_8
-    sget-object v1, LGCamAuxSocGuard;->NON_TENSOR_TRUE:Ljava/util/Set;
+    sget-boolean v1, LGCamAuxSocGuard;->hasRearRawSensor:Z
+
+    if-nez v1, :cond_9
+
+    sget-object v1, LGCamAuxSocGuard;->RAW_FALLBACK_FLAGS:Ljava/util/Set;
 
     invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
 
@@ -1650,18 +3124,77 @@
 
     if-eqz v1, :cond_9
 
-    .line 258
+    .line 308
+    return v2
+
+    .line 310
+    :cond_9
+    sget-boolean v1, LGCamAuxSocGuard;->hasManualSensor:Z
+
+    if-eqz v1, :cond_a
+
+    sget-boolean v1, LGCamAuxSocGuard;->isLimitedHardware:Z
+
+    if-eqz v1, :cond_b
+
+    :cond_a
+    sget-object v1, LGCamAuxSocGuard;->MANUAL_SENSOR_FLAGS:Ljava/util/Set;
+
+    invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_b
+
+    .line 311
+    return v2
+
+    .line 314
+    :cond_b
+    sget v1, LGCamAuxSocGuard;->socVendor:I
+
+    const/4 v3, 0x3
+
+    if-ne v1, v3, :cond_c
+
+    .line 315
+    return v0
+
+    .line 317
+    :cond_c
+    sget-object v1, LGCamAuxSocGuard;->NON_TENSOR_FALSE:Ljava/util/Set;
+
+    invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_d
+
+    .line 318
+    return v2
+
+    .line 320
+    :cond_d
+    sget-object v1, LGCamAuxSocGuard;->NON_TENSOR_TRUE:Ljava/util/Set;
+
+    invoke-interface {v1, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_e
+
+    .line 321
     const/4 p0, 0x1
 
     return p0
 
-    .line 260
-    :cond_9
+    .line 323
+    :cond_e
     sget v1, LGCamAuxSocGuard;->socVendor:I
 
     const/4 v3, 0x4
 
-    if-eq v1, v3, :cond_a
+    if-eq v1, v3, :cond_f
 
     sget-object v1, LGCamAuxSocGuard;->NON_QUALCOMM_DSP_FALSE:Ljava/util/Set;
 
@@ -1669,18 +3202,18 @@
 
     move-result v1
 
-    if-eqz v1, :cond_a
+    if-eqz v1, :cond_f
 
-    .line 261
+    .line 324
     return v2
 
-    .line 263
-    :cond_a
+    .line 326
+    :cond_f
     invoke-static {}, LGCamAuxSocGuard;->isCpuGpuGuardActive()Z
 
     move-result v1
 
-    if-eqz v1, :cond_b
+    if-eqz v1, :cond_10
 
     sget-object v1, LGCamAuxSocGuard;->CPU_SAFE_GPU_ZSL_FALSE:Ljava/util/Set;
 
@@ -1688,20 +3221,202 @@
 
     move-result p0
 
-    if-eqz p0, :cond_b
+    if-eqz p0, :cond_10
 
-    .line 264
+    .line 327
     return v2
 
-    .line 266
-    :cond_b
+    .line 329
+    :cond_10
     return v0
+.end method
+
+.method private static probeCamera2Capabilities(Landroid/content/Context;)V
+    .locals 9
+
+    .line 425
+    if-eqz p0, :cond_9
+
+    sget-boolean v0, LGCamAuxSocGuard;->camera2Probed:Z
+
+    if-eqz v0, :cond_0
+
+    goto :goto_6
+
+    .line 429
+    :cond_0
+    :try_start_0
+    const-string v0, "camera"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/hardware/camera2/CameraManager;
+
+    .line 430
+    if-nez p0, :cond_1
+
+    .line 431
+    return-void
+
+    .line 433
+    :cond_1
+    invoke-virtual {p0}, Landroid/hardware/camera2/CameraManager;->getCameraIdList()[Ljava/lang/String;
+
+    move-result-object v0
+
+    .line 434
+    if-eqz v0, :cond_8
+
+    array-length v1, v0
+
+    if-nez v1, :cond_2
+
+    goto :goto_4
+
+    .line 437
+    :cond_2
+    nop
+
+    .line 438
+    array-length v1, v0
+
+    const/4 v2, 0x0
+
+    move v3, v2
+
+    :goto_0
+    if-ge v3, v1, :cond_4
+
+    aget-object v4, v0, v3
+
+    .line 439
+    const-string v5, "0"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_3
+
+    .line 440
+    nop
+
+    .line 441
+    goto :goto_1
+
+    .line 438
+    :cond_3
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_4
+    const/4 v4, 0x0
+
+    .line 444
+    :goto_1
+    const/4 v1, 0x1
+
+    if-nez v4, :cond_6
+
+    .line 445
+    array-length v3, v0
+
+    move v5, v2
+
+    :goto_2
+    if-ge v5, v3, :cond_6
+
+    aget-object v6, v0, v5
+
+    .line 446
+    invoke-virtual {p0, v6}, Landroid/hardware/camera2/CameraManager;->getCameraCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
+
+    move-result-object v7
+
+    .line 447
+    sget-object v8, Landroid/hardware/camera2/CameraCharacteristics;->LENS_FACING:Landroid/hardware/camera2/CameraCharacteristics$Key;
+
+    invoke-virtual {v7, v8}, Landroid/hardware/camera2/CameraCharacteristics;->get(Landroid/hardware/camera2/CameraCharacteristics$Key;)Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Ljava/lang/Integer;
+
+    .line 448
+    if-eqz v7, :cond_5
+
+    invoke-virtual {v7}, Ljava/lang/Integer;->intValue()I
+
+    move-result v7
+
+    if-ne v7, v1, :cond_5
+
+    .line 449
+    nop
+
+    .line 450
+    move-object v4, v6
+
+    goto :goto_3
+
+    .line 445
+    :cond_5
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_2
+
+    .line 454
+    :cond_6
+    :goto_3
+    if-nez v4, :cond_7
+
+    .line 455
+    aget-object v4, v0, v2
+
+    .line 457
+    :cond_7
+    invoke-virtual {p0, v4}, Landroid/hardware/camera2/CameraManager;->getCameraCharacteristics(Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;
+
+    move-result-object p0
+
+    .line 458
+    invoke-static {p0}, LGCamAuxSocGuard;->evaluateRearCharacteristics(Landroid/hardware/camera2/CameraCharacteristics;)V
+
+    .line 459
+    sput-boolean v1, LGCamAuxSocGuard;->camera2Probed:Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_5
+
+    .line 435
+    :cond_8
+    :goto_4
+    return-void
+
+    .line 460
+    :catchall_0
+    move-exception p0
+
+    :goto_5
+    nop
+
+    .line 461
+    return-void
+
+    .line 426
+    :cond_9
+    :goto_6
+    return-void
 .end method
 
 .method private static probeMemoryAndSplits(Landroid/content/Context;)V
     .locals 7
 
-    .line 319
+    .line 390
     const/4 v0, 0x1
 
     :try_start_0
@@ -1713,31 +3428,31 @@
 
     check-cast v1, Landroid/app/ActivityManager;
 
-    .line 320
+    .line 391
     if-eqz v1, :cond_1
 
-    .line 321
+    .line 392
     invoke-virtual {v1}, Landroid/app/ActivityManager;->isLowRamDevice()Z
 
     move-result v2
 
     if-eqz v2, :cond_0
 
-    .line 322
+    .line 393
     sput-boolean v0, LGCamAuxSocGuard;->lowMemoryDevice:Z
 
     goto :goto_0
 
-    .line 324
+    .line 395
     :cond_0
     new-instance v2, Landroid/app/ActivityManager$MemoryInfo;
 
     invoke-direct {v2}, Landroid/app/ActivityManager$MemoryInfo;-><init>()V
 
-    .line 325
+    .line 396
     invoke-virtual {v1, v2}, Landroid/app/ActivityManager;->getMemoryInfo(Landroid/app/ActivityManager$MemoryInfo;)V
 
-    .line 326
+    .line 397
     iget-wide v3, v2, Landroid/app/ActivityManager$MemoryInfo;->totalMem:J
 
     const-wide/16 v5, 0x0
@@ -1754,14 +3469,14 @@
 
     if-gtz v1, :cond_1
 
-    .line 327
+    .line 398
     sput-boolean v0, LGCamAuxSocGuard;->lowMemoryDevice:Z
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
     goto :goto_0
 
-    .line 331
+    .line 402
     :catchall_0
     move-exception v1
 
@@ -1769,13 +3484,13 @@
     :goto_0
     nop
 
-    .line 334
+    .line 405
     :try_start_1
     invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
 
     move-result-object v1
 
-    .line 335
+    .line 406
     const-string v2, "1c33c30c31a74d99b66f54c22014a27a/1c33c30c31a74d99b66f54c22014a27a.uncompressed"
 
     invoke-static {v1, v2}, LGCamAuxSocGuard;->assetExists(Landroid/content/res/AssetManager;Ljava/lang/String;)Z
@@ -1788,7 +3503,7 @@
 
     const-string v2, "06f781358e5e41a3b18d0a1f4c59c526/06f781358e5e41a3b18d0a1f4c59c526.uncompressed"
 
-    .line 336
+    .line 407
     invoke-static {v1, v2}, LGCamAuxSocGuard;->assetExists(Landroid/content/res/AssetManager;Ljava/lang/String;)Z
 
     move-result v2
@@ -1797,7 +3512,7 @@
 
     const-string v2, "matting_v2_768.f16.tflite.uncompressed"
 
-    .line 337
+    .line 408
     invoke-static {v1, v2}, LGCamAuxSocGuard;->assetExists(Landroid/content/res/AssetManager;Ljava/lang/String;)Z
 
     move-result v2
@@ -1818,7 +3533,7 @@
     :goto_2
     sput-boolean v2, LGCamAuxSocGuard;->hasPortraitModels:Z
 
-    .line 338
+    .line 409
     const-string v2, "libspeechenhancer_jni_avenhrealtimenative.so"
 
     invoke-static {p0, v2}, LGCamAuxSocGuard;->libExists(Landroid/content/Context;Ljava/lang/String;)Z
@@ -1829,7 +3544,7 @@
 
     const-string v2, "avenh-model0-rio.tflite.uncompressed"
 
-    .line 339
+    .line 410
     invoke-static {v1, v2}, LGCamAuxSocGuard;->assetExists(Landroid/content/res/AssetManager;Ljava/lang/String;)Z
 
     move-result v2
@@ -1850,7 +3565,7 @@
     :goto_4
     sput-boolean v2, LGCamAuxSocGuard;->hasSpeechEnhancer:Z
 
-    .line 340
+    .line 411
     const-string v2, "libsmartcapture_native.so"
 
     invoke-static {p0, v2}, LGCamAuxSocGuard;->libExists(Landroid/content/Context;Ljava/lang/String;)Z
@@ -1861,7 +3576,7 @@
 
     const-string v2, "smartcapture_faceattr_v2_3_custom-op-zumapro.tflite.uncompressed"
 
-    .line 341
+    .line 412
     invoke-static {v1, v2}, LGCamAuxSocGuard;->assetExists(Landroid/content/res/AssetManager;Ljava/lang/String;)Z
 
     move-result v2
@@ -1882,7 +3597,7 @@
     :goto_6
     sput-boolean v2, LGCamAuxSocGuard;->hasSmartCapture:Z
 
-    .line 342
+    .line 413
     const-string v2, "motion-custom_op-p23.tflite.uncompressed"
 
     invoke-static {v1, v2}, LGCamAuxSocGuard;->assetExists(Landroid/content/res/AssetManager;Ljava/lang/String;)Z
@@ -1891,66 +3606,130 @@
 
     sput-boolean v2, LGCamAuxSocGuard;->hasMotionBlur:Z
 
-    .line 343
+    .line 414
     const-string v2, "deeprestore_face_float32_512x512_v13_rc2_float-graph-custom_op_p23.tflite.uncompressed"
 
     invoke-static {v1, v2}, LGCamAuxSocGuard;->assetExists(Landroid/content/res/AssetManager;Ljava/lang/String;)Z
 
-    move-result v1
+    move-result v2
 
-    sput-boolean v1, LGCamAuxSocGuard;->hasDeepRestore:Z
+    sput-boolean v2, LGCamAuxSocGuard;->hasDeepRestore:Z
 
-    .line 344
-    const-string v1, "libsaliency_predictor_jni.so"
+    .line 415
+    const-string v2, "libsaliency_predictor_jni.so"
 
-    invoke-static {p0, v1}, LGCamAuxSocGuard;->libExists(Landroid/content/Context;Ljava/lang/String;)Z
+    invoke-static {p0, v2}, LGCamAuxSocGuard;->libExists(Landroid/content/Context;Ljava/lang/String;)Z
 
-    move-result v1
+    move-result v2
 
-    if-nez v1, :cond_9
+    if-nez v2, :cond_9
 
-    const-string v1, "libsegmentation_predictor_jni.so"
+    const-string v2, "libsegmentation_predictor_jni.so"
 
-    .line 345
-    invoke-static {p0, v1}, LGCamAuxSocGuard;->libExists(Landroid/content/Context;Ljava/lang/String;)Z
+    .line 416
+    invoke-static {p0, v2}, LGCamAuxSocGuard;->libExists(Landroid/content/Context;Ljava/lang/String;)Z
 
-    move-result p0
+    move-result v2
 
-    if-eqz p0, :cond_8
+    if-eqz v2, :cond_8
 
     goto :goto_7
 
     :cond_8
-    move v0, v3
+    move v2, v3
 
     goto :goto_8
 
     :cond_9
     :goto_7
-    nop
+    move v2, v0
 
     :goto_8
-    sput-boolean v0, LGCamAuxSocGuard;->hasSmartZoom:Z
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+    sput-boolean v2, LGCamAuxSocGuard;->hasSmartZoom:Z
+
+    .line 417
+    const-string v2, "GS100_Chicken_LayerBG_v12.json"
+
+    invoke-static {v1, v2}, LGCamAuxSocGuard;->assetExists(Landroid/content/res/AssetManager;Ljava/lang/String;)Z
+
+    move-result v2
+
+    if-nez v2, :cond_b
+
+    const-string v2, "GS200_Fish_LayerBG_v17.json"
+
+    .line 418
+    invoke-static {v1, v2}, LGCamAuxSocGuard;->assetExists(Landroid/content/res/AssetManager;Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_a
 
     goto :goto_9
 
-    .line 346
+    :cond_a
+    move v1, v3
+
+    goto :goto_a
+
+    :cond_b
+    :goto_9
+    move v1, v0
+
+    :goto_a
+    sput-boolean v1, LGCamAuxSocGuard;->hasMadeYouLook:Z
+
+    .line 419
+    const-string v1, "libhotshot_object_detector_jni.so"
+
+    invoke-static {p0, v1}, LGCamAuxSocGuard;->libExists(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_d
+
+    const-string v1, "libhotshot_jni.so"
+
+    .line 420
+    invoke-static {p0, v1}, LGCamAuxSocGuard;->libExists(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_c
+
+    goto :goto_b
+
+    :cond_c
+    move v0, v3
+
+    goto :goto_c
+
+    :cond_d
+    :goto_b
+    nop
+
+    :goto_c
+    sput-boolean v0, LGCamAuxSocGuard;->hasHotshot:Z
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_1
+
+    goto :goto_d
+
+    .line 421
     :catchall_1
     move-exception p0
 
-    :goto_9
+    :goto_d
     nop
 
-    .line 347
+    .line 422
     return-void
 .end method
 
 .method private static readBuildField(Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
-    .line 361
+    .line 564
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v1, 0x1f
@@ -1959,10 +3738,10 @@
 
     if-ge v0, v1, :cond_0
 
-    .line 362
+    .line 565
     return-object v2
 
-    .line 365
+    .line 568
     :cond_0
     :try_start_0
     const-class v0, Landroid/os/Build;
@@ -1971,14 +3750,14 @@
 
     move-result-object p0
 
-    .line 366
+    .line 569
     const/4 v0, 0x0
 
     invoke-virtual {p0, v0}, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object p0
 
-    .line 367
+    .line 570
     if-eqz p0, :cond_1
 
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
@@ -1990,18 +3769,18 @@
     :cond_1
     return-object v2
 
-    .line 368
+    .line 571
     :catchall_0
     move-exception p0
 
-    .line 369
+    .line 572
     return-object v2
 .end method
 
 .method private static readSysProp(Ljava/lang/String;)Ljava/lang/String;
-    .locals 5
+    .locals 6
 
-    .line 375
+    .line 578
     const-string v0, ""
 
     :try_start_0
@@ -2011,22 +3790,30 @@
 
     move-result-object v1
 
-    .line 376
+    .line 579
     const-string v2, "get"
 
-    const-class v3, Ljava/lang/String;
+    const/4 v3, 0x2
+
+    new-array v3, v3, [Ljava/lang/Class;
 
     const-class v4, Ljava/lang/String;
 
-    filled-new-array {v3, v4}, [Ljava/lang/Class;
+    const/4 v5, 0x0
 
-    move-result-object v3
+    aput-object v4, v3, v5
+
+    const-class v4, Ljava/lang/String;
+
+    const/4 v5, 0x1
+
+    aput-object v4, v3, v5
 
     invoke-virtual {v1, v2, v3}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v1
 
-    .line 377
+    .line 580
     filled-new-array {p0, v0}, [Ljava/lang/Object;
 
     move-result-object p0
@@ -2037,7 +3824,7 @@
 
     move-result-object p0
 
-    .line 378
+    .line 581
     if-eqz p0, :cond_0
 
     invoke-static {p0}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
@@ -2049,18 +3836,18 @@
     :cond_0
     return-object v0
 
-    .line 379
+    .line 582
     :catchall_0
     move-exception p0
 
-    .line 380
+    .line 583
     return-object v0
 .end method
 
 .method private static resolveCurrentApplication()Landroid/content/Context;
     .locals 5
 
-    .line 351
+    .line 554
     const/4 v0, 0x0
 
     :try_start_0
@@ -2070,7 +3857,7 @@
 
     move-result-object v1
 
-    .line 352
+    .line 555
     const-string v2, "currentApplication"
 
     const/4 v3, 0x0
@@ -2081,14 +3868,14 @@
 
     move-result-object v1
 
-    .line 353
+    .line 556
     new-array v2, v3, [Ljava/lang/Object;
 
     invoke-virtual {v1, v0, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
     move-result-object v1
 
-    .line 354
+    .line 557
     instance-of v2, v1, Landroid/content/Context;
 
     if-eqz v2, :cond_0
@@ -2102,18 +3889,18 @@
     :cond_0
     return-object v0
 
-    .line 355
+    .line 558
     :catchall_0
     move-exception v1
 
-    .line 356
+    .line 559
     return-object v0
 .end method
 
 .method private static startsWordPrefix(Ljava/lang/String;Ljava/lang/String;)Z
     .locals 0
 
-    .line 394
+    .line 597
     if-eqz p0, :cond_0
 
     invoke-virtual {p0, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -2146,7 +3933,7 @@
         }
     .end annotation
 
-    .line 168
+    .line 211
     new-instance v0, Ljava/util/HashSet;
 
     array-length v1, p0
@@ -2155,10 +3942,10 @@
 
     invoke-direct {v0, v1}, Ljava/util/HashSet;-><init>(I)V
 
-    .line 169
+    .line 212
     invoke-static {v0, p0}, Ljava/util/Collections;->addAll(Ljava/util/Collection;[Ljava/lang/Object;)Z
 
-    .line 170
+    .line 213
     invoke-static {v0}, Ljava/util/Collections;->unmodifiableSet(Ljava/util/Set;)Ljava/util/Set;
 
     move-result-object p0
@@ -2169,33 +3956,33 @@
 .method private static vendorName(I)Ljava/lang/String;
     .locals 0
 
-    .line 419
+    .line 622
     packed-switch p0, :pswitch_data_0
 
-    .line 424
+    .line 627
     const-string p0, "Other"
 
     return-object p0
 
-    .line 423
+    .line 626
     :pswitch_0
     const-string p0, "Snapdragon"
 
     return-object p0
 
-    .line 422
+    .line 625
     :pswitch_1
     const-string p0, "Tensor"
 
     return-object p0
 
-    .line 421
+    .line 624
     :pswitch_2
     const-string p0, "Exynos"
 
     return-object p0
 
-    .line 420
+    .line 623
     :pswitch_3
     const-string p0, "MediaTek"
 
