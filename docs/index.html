@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixel Camera Pro | Device Finder &amp; Tiered Downloads</title>
+  <meta name="description" content="Search your Android phone model to preview your device, see full hardware compatibility, and download the best Pixel Camera Pro v11.3 APK build." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Fixed Minimal Navigation Bar -->
+  <header class="nav" id="siteNav" data-tone="dark" data-solid="false" data-open="false">
+    <a class="brand-mark" href="#top" aria-label="Pixel Camera Pro Home">
+      <span class="brand-icon"><img src="assets/icon.png" alt="Pixel Camera Pro icon" width="36" height="36" /></span>
+      <span>Pixel Camera Pro</span>
+    </a>
+    <button class="burger" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <!-- Full-Screen Editorial Overlay Menu -->
+  <nav class="menu-overlay" id="menuOverlay" aria-hidden="true">
+    <div class="menu-links">
+      <a href="#finder" data-menu-link>Find Your Phone</a>
+      <a href="#builds" data-menu-link>Compare Editions</a>
+      <a href="#overview" data-menu-link>Highlights</a>
+      <a href="#faq" data-menu-link>Questions &amp; ABI</a>
+    </div>
+    <div class="menu-foot">
+      <span>Pixel Camera Pro v11.3.038 · Android 11–16+ Universal</span>
+      <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="top" data-tone-zone="dark">
+    <img class="hero-photo" src="assets/hero-backdrop.jpg" alt="Atmospheric dusk horizon backdrop" />
+    <div class="wrap hero-inner">
+      <div class="hero-top">
+        <p class="hero-lead">
+          Pixel Camera 11.3 engineered for Android 11 to 16+.<br />
+          Search your exact phone model to preview hardware fit<br />
+          and download the right Pro, Balanced, or Lite APK.
+        </p>
+        <div class="hero-cta-wrap">
+          <a class="btn hero-btn" href="#finder">
+            <span class="btn-l">Find Your Phone</span>
+            <span class="btn-a" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+          <span class="hero-subpill" id="heroCountPill">Loading phone database…</span>
+        </div>
+      </div>
+      <h1 class="hero-word" aria-label="PIXEL PRO">
+        <span class="ch" style="--i:0">P</span><span class="ch" style="--i:1">I</span><span class="ch" style="--i:2">X</span><span class="ch" style="--i:3">E</span><span class="ch" style="--i:4">L</span><span class="ch" style="--i:5">&nbsp;</span><span class="ch" style="--i:6">P</span><span class="ch" style="--i:7">R</span><span class="ch" style="--i:8">O</span>
+      </h1>
+    </div>
+  </section>
+
+  <!-- Marquee Strip Overlapping Hero -->
+  <div class="strip lap" data-tone-zone="light">
+    <div class="strip-inner">
+      <div class="marquee-track">
+        <span>Find Your Device</span><span class="arrow">↗</span>
+        <span>0.6×–50× Zoom</span><span class="arrow">↗</span>
+        <span>50MP RAW</span><span class="arrow">↗</span>
+        <span>40s Night Sight</span><span class="arrow">↗</span>
+        <span>AMBER Bokeh</span><span class="arrow">↗</span>
+        <span>No Root</span><span class="arrow">↗</span>
+        <span>Find Your Device</span><span class="arrow">↗</span>
+        <span>0.6×–50× Zoom</span><span class="arrow">↗</span>
+        <span>50MP RAW</span><span class="arrow">↗</span>
+        <span>40s Night Sight</span><span class="arrow">↗</span>
+        <span>AMBER Bokeh</span><span class="arrow">↗</span>
+        <span>No Root</span><span class="arrow">↗</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Phone Model Finder + Dummy Screen + APK Recommender -->
+  <section class="finder-sec" id="finder" data-tone-zone="light">
+    <div class="wrap">
+      <div class="finder-head" data-r="up">
+        <div>
+          <div class="eyebrow"><span class="spark" aria-hidden="true"></span> Smart Compatibility Finder</div>
+          <h2 class="display">Pick your phone,<br />get the exact APK.</h2>
+        </div>
+        <p class="lede">
+          Search any brand, marketing name, or model code (<code>V2219</code>, <code>SM-S928B</code>, <code>24069PC21G</code>). Watch your device frame animate live and download the lightest compatible build.
+        </p>
+      </div>
+
+      <!-- Search & Brand Filter Shell -->
+      <div class="search-shell">
+        <div class="search-row">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="search"
+            id="phoneSearch"
+            class="search-input"
+            placeholder="Search phone brand or model (e.g. Vivo X90 Pro, Galaxy S24, POCO F6, Redmi Note 13)…"
+            autocomplete="off"
+            aria-label="Search Android phone brand or model"
+          />
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Matching phones"></div>
+
+        <div class="brand-pills" id="brandPills"></div>
+
+        <div class="quick-models" id="quickModels"></div>
+
+        <div class="custom-panel" id="customPanel">
+          <div class="field">
+            <label for="customBrand">Brand</label>
+            <input type="text" id="customBrand" value="Android" placeholder="e.g. Lava, Sharp" />
+          </div>
+          <div class="field">
+            <label for="customModel">Phone Model</label>
+            <input type="text" id="customModel" value="Custom Android 11+ Device" placeholder="Model name" />
+          </div>
+          <div class="field">
+            <label for="customRam">RAM &amp; SoC Class</label>
+            <select id="customRam">
+              <option value="pro">Flagship (8–16GB RAM · SD 8 / Dimensity 8300–9400)</option>
+              <option value="balanced" selected>Mid-Range (6–8GB RAM · SD 6–7 / Dimensity 7000)</option>
+              <option value="lite">Budget 64-bit (4GB RAM / 64GB Storage · Android 11+)</option>
+              <option value="unsupported">32-bit OS Only (armeabi-v7a / Android Go 2–3GB)</option>
+            </select>
+          </div>
+          <div class="field">
+            <button type="button" class="btn dark wide" id="applyCustomBtn">
+              <span class="btn-l">Preview Device</span>
+              <span class="btn-a" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Stage: Left Animated Dummy Screen + Specs | Right APK Recommendation & Full Details -->
+      <div class="device-stage">
+        <div class="phone-column">
+          <div class="phone-wrapper">
+            <div class="phone curved" id="phoneFrame" aria-live="polite">
+              <div class="phone-screen">
+                <div class="scan-beam" aria-hidden="true"></div>
+                <div class="cutout" id="phoneCutout" data-type="center-punch"></div>
+
+                <img class="sim-screen-img" id="simScreenImg" src="assets/screen-pro.jpg" alt="Pixel Camera Pro running on phone preview" />
+
+                <div class="sim-statusbar">
+                  <span id="simOsTime">9:41 · OriginOS</span>
+                  <span id="simNetState">5G · HDR+ · 100%</span>
+                </div>
+
+                <div class="sim-overlay-top">
+                  <div class="sim-device-title">
+                    <span id="simPhoneTitle">Vivo X90 Pro</span>
+                    <span class="sim-status-dot" id="simCompatDot">Pro Ready</span>
+                  </div>
+                  <div class="sim-device-sub" id="simDeviceSub">V2219 · arm64-v8a · Pro (438.05 MiB)</div>
+                </div>
+
+                <div class="sim-focus-ring" aria-hidden="true"></div>
+
+                <div class="sim-bottom-controls">
+                  <div class="sim-mode-bar" role="tablist" aria-label="Camera preview mode">
+                    <button type="button" class="sim-mode-btn" data-screen="assets/screen-photo.jpg">Photo</button>
+                    <button type="button" class="sim-mode-btn" data-screen="assets/screen-portrait.jpg">Portrait</button>
+                    <button type="button" class="sim-mode-btn active" data-screen="assets/screen-pro.jpg">Pro 50MP</button>
+                    <button type="button" class="sim-mode-btn" data-screen="assets/screen-night.jpg">Night 40s</button>
+                    <button type="button" class="sim-mode-btn" data-screen="assets/screen-video.jpg">Video</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phone Hardware Details Card (Directly Beneath Dummy Phone Screen) -->
+          <div class="device-specs" id="deviceSpecsCard">
+            <div class="spec-header">
+              <h3 id="specCardHeading">Vivo X90 Pro</h3>
+              <span id="specCardCode">V2219</span>
+            </div>
+            <div class="spec-grid">
+              <div class="spec-item">
+                <div class="spec-k">Chipset (SoC)</div>
+                <div class="spec-v" id="specSoc">—</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-k">Memory (RAM)</div>
+                <div class="spec-v" id="specRam">—</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-k">System / UI</div>
+                <div class="spec-v" id="specOs">—</div>
+              </div>
+              <div class="spec-item">
+                <div class="spec-k">CPU ABI</div>
+                <div class="spec-v" id="specAbi">—</div>
+              </div>
+              <div class="spec-item full">
+                <div class="spec-k">Camera2 Profile</div>
+                <div class="spec-v" id="specCam2">—</div>
+              </div>
+              <div class="spec-item full">
+                <div class="spec-k">Sensor &amp; Lens Array</div>
+                <div class="spec-v" id="specSensors">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Best APK Match + Full APK Details + Download CTA -->
+        <div class="rec-panel" id="recPanel">
+          <div class="rec-top">
+            <div>
+              <span class="tier-pill pro" id="recTierPill">BEST FIT · PRO EDITION</span>
+              <h3 class="rec-title" id="recApkTitle">PixelCamera_11.3_Pro_arm64-v8a.apk</h3>
+              <p class="rec-reason" id="recReason"></p>
+            </div>
+          </div>
+
+          <!-- Compare / Switch APK Tier Pills -->
+          <div>
+            <div class="spec-k" style="margin-bottom:8px;">Switch or Compare APK Tier for This Device</div>
+            <div class="rec-tier-switch" id="tierSwitchRow">
+              <button type="button" class="tier-tab active" data-tier="pro">Pro · 438 MiB</button>
+              <button type="button" class="tier-tab" data-tier="balanced">Balanced · 367 MiB</button>
+              <button type="button" class="tier-tab" data-tier="lite">Lite · 262 MiB</button>
+              <button type="button" class="tier-tab" data-tier="universal">Universal · 789 MiB</button>
+            </div>
+          </div>
+
+          <div class="warn-banner" id="unsupportedWarn" style="display:none;"></div>
+
+          <!-- Full APK Technical Details -->
+          <div class="apk-meta-grid">
+            <div class="apk-meta-box"><small>Download Size</small><strong id="metaSize">—</strong></div>
+            <div class="apk-meta-box"><small>Target ABI</small><strong id="metaAbi">—</strong></div>
+            <div class="apk-meta-box"><small>Android SDK</small><strong id="metaAndroid">—</strong></div>
+            <div class="apk-meta-box"><small>Version &amp; Code</small><strong id="metaVersion">—</strong></div>
+            <div class="apk-meta-box"><small>Native Libraries</small><strong id="metaLibs">—</strong></div>
+            <div class="apk-meta-box"><small>Release Tag</small><strong id="metaTag">—</strong></div>
+          </div>
+
+          <div class="apk-lists">
+            <div class="list-card">
+              <h4>Included Features</h4>
+              <ul id="listIncluded"></ul>
+            </div>
+            <div class="list-card">
+              <h4>Trimmed / Notes</h4>
+              <ul id="listTrimmed"></ul>
+            </div>
+          </div>
+
+          <div class="sha-row">
+            <div>
+              <span class="spec-k" style="display:block;">APK SHA-256 Checksum</span>
+              <code id="metaSha">—</code>
+            </div>
+            <button type="button" class="copy-btn" id="copyShaBtn">Copy SHA-256</button>
+          </div>
+
+          <div class="rec-actions">
+            <p class="verified-note" id="metaVerifiedNote"></p>
+            <button type="button" class="btn dark" id="openDownloadBtn" style="height:52px;">
+              <span class="btn-l" id="downloadBtnLabel">Download Pro APK (438.05 MiB)</span>
+              <span class="btn-a" style="width:52px;" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Showcase Image Section -->
+  <section class="about-sec" id="overview" data-tone-zone="light">
+    <div class="wrap about-grid">
+      <div class="showcase-shot" data-r="img">
+        <img src="assets/banner-showcase.png" alt="Pixel Camera Pro real screenshots across Photo, Pro 50MP and 40s Night Sight" />
+      </div>
+      <div>
+        <h2 class="about-title words" id="aboutWords">
+          Computational photography, tuned for any Android.
+        </h2>
+        <p class="lede">
+          Engineered from Google Pixel Camera 11.3 with dynamic Camera2 capability probing (<code>CONTROL_ZOOM_RATIO</code> and <code>SCALER_CROP_REGION</code>), safe high-zoom capture clamping up to 50×, GPU <code>AMBER</code> Portrait Video, and <code>40s</code> manual Astro exposure.
+        </p>
+        <div class="stats-row">
+          <div class="stat">
+            <b>4</b>
+            <span>Tiered Builds</span>
+            <small>262 MiB Lite to 789 MiB Universal</small>
+          </div>
+          <div class="stat">
+            <b>50×</b>
+            <span>Zoom Pipeline</span>
+            <small>0.6× UW + clamped crop HDR+</small>
+          </div>
+          <div class="stat">
+            <b>11–16+</b>
+            <span>Android Support</span>
+            <small>Universal non-root signing</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Interactive Build List (Shiopa Services Section) -->
+  <section class="services-sec lap" id="builds" data-tone-zone="dark">
+    <div class="wrap">
+      <h2 class="display">Choose your tier</h2>
+
+      <div class="service-row" data-r="line">
+        <h3>Pro (438.05 MiB)</h3>
+        <div class="service-right">
+          <p>For flagship <code>arm64-v8a</code> devices (8GB–16GB+ RAM). Keeps Face Unblur, Action Pan, Top Shot, SmartZoom &amp; Audio Speech Enhancer while stripping unusable 210 MiB Pixel EdgeTPU Add Me weights.</p>
+          <a href="#finder" class="ul-link tier-jump" data-jump-tier="pro">inspect Pro build</a>
+        </div>
+      </div>
+
+      <div class="service-row" data-r="line">
+        <h3>Balanced (367.38 MiB)</h3>
+        <div class="service-right">
+          <p>Built for 6GB–8GB RAM mid-range phones. Keeps full HDR+ engines, full 103 MiB Pixel Portrait matting, AMBER Portrait Video, Night Sight 40s, Panorama &amp; 360° Photo Sphere.</p>
+          <a href="#finder" class="ul-link tier-jump" data-jump-tier="balanced">inspect Balanced build</a>
+        </div>
+      </div>
+
+      <div class="service-row" data-r="line">
+        <h3>Lite (261.95 MiB)</h3>
+        <div class="service-right">
+          <p>Only 1/3rd the original file size for 64-bit budget phones &amp; low storage. Retains <code>libgcastartup.so</code>, HDR+/Night Sight 40s, 50× zoom, Selfie HD &amp; custom GLES Portrait bokeh.</p>
+          <a href="#finder" class="ul-link tier-jump" data-jump-tier="lite">inspect Lite build</a>
+        </div>
+      </div>
+
+      <div class="service-row" data-r="line">
+        <h3>Universal (788.95 MiB)</h3>
+        <div class="service-right">
+          <p>Untouched complete standalone archive containing all 18 Play feature splits &amp; 23 uncompressed native libraries. Previously live-verified on physical Android hardware.</p>
+          <a href="#finder" class="ul-link tier-jump" data-jump-tier="universal">inspect Universal build</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark 2x2 Numbers Section -->
+  <section class="numbers-sec" data-tone-zone="dark">
+    <div class="wrap numbers-grid">
+      <div>
+        <div class="eyebrow" style="color:rgba(255,255,255,0.65);">v11.3.038 Release</div>
+        <h2 class="display">Built to fit every tier</h2>
+        <div style="margin-top:24px;">
+          <a class="btn" href="#finder">
+            <span class="btn-l">Search Device</span>
+            <span class="btn-a" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="cells">
+        <div class="cell">
+          <b>50MP</b>
+          <span>12 / 24 / 50MP &amp; HD</span>
+          <small style="color:rgba(224,224,224,0.75);display:block;margin-top:4px;">Pro photo &amp; enhanced front capture with EXIF preservation.</small>
+        </div>
+        <div class="cell">
+          <b>40s</b>
+          <span>Manual Astro Slider</span>
+          <small style="color:rgba(224,224,224,0.75);display:block;margin-top:4px;">Adjustable Night Sight exposure alongside Pro settings.</small>
+        </div>
+        <div class="cell">
+          <b>120fps</b>
+          <span>Multi-FPS &amp; 4K / 8K</span>
+          <small style="color:rgba(224,224,224,0.75);display:block;margin-top:4px;">1080p high-speed, 4K60, 8K &amp; 0.6× Ultra Wide video.</small>
+        </div>
+        <div class="cell">
+          <b>0</b>
+          <span>Root Required</span>
+          <small style="color:rgba(224,224,224,0.75);display:block;margin-top:4px;">Standalone APKs with shared signing key across all tiers.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section class="faq-sec lap" id="faq" data-tone-zone="light">
+    <div class="wrap faq-grid">
+      <div class="faq-sticky">
+        <h2 class="display">Got<br />questions?</h2>
+        <p class="lede" style="margin-top:16px;">Answers about architecture (<code>arm64-v8a</code> vs <code>v7a</code>), tier differences, and first-launch setup.</p>
+        <div style="margin-top:24px;">
+          <a class="btn dark" href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases" target="_blank" rel="noopener noreferrer">
+            <span class="btn-l">All GitHub Releases</span>
+            <span class="btn-a" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="faq-list">
+        <details open>
+          <summary>Why is there no 32-bit (armeabi-v7a) APK for budget phones?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body">Google Pixel Camera 11.3 (<code>com.google.android.GoogleCamera</code>) is compiled strictly for 64-bit <code>arm64-v8a</code> native engines (<code>libgcastartup.so</code>, <code>libcyclops.so</code>, <code>liblightcycle.so</code>). Most budget Android 11+ phones already run 64-bit <code>arm64-v8a</code> OS and work cleanly with our slimmed <strong>Lite</strong> (<code>261.95 MiB</code>) build; only phones running a 32-bit-only OS fail to install.</p>
+        </details>
+        <details>
+          <summary>What is the difference between Pro, Balanced, Lite, and Universal?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body"><strong>Universal</strong> (<code>788.95 MiB</code>) includes all 18 Play splits untouched and uncompressed. <strong>Pro</strong> (<code>438.05 MiB</code>) removes the EdgeTPU-blocked Add Me (<code>210 MiB</code>), Guided Frame (<code>32 MiB</code>), Pixel Fold animations, and compresses <code>.so</code> libraries. <strong>Balanced</strong> (<code>367.38 MiB</code>) targets mid-rangers by keeping full Pixel Portrait &amp; HDR+ engines while trimming optional audio/motion TPU packs. <strong>Lite</strong> (<code>261.95 MiB</code>) also removes heavy Pixel Portrait matting (<code>103 MiB</code>), relying on our custom <code>GCamAuxBokeh</code> / <code>AMBER</code> shader blur.</p>
+        </details>
+        <details>
+          <summary>Does Add Me (COTTAGE) work on Samsung, Vivo, or Xiaomi?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body">No. <code>libgcastartup.so</code> (<code>AllInCriticalPr</code>) binds directly to Pixel EdgeTPU/<code>darwinn</code> silicon and triggers a native <code>SIGSEGV</code> at <code>0x0</code> when absent on non-Pixel hardware, so it stays disabled safely on non-Pixel phones.</p>
+        </details>
+        <details>
+          <summary>Which build has been verified on real hardware?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body"><strong>Universal (<code>788.95 MiB</code>)</strong> was tested directly on Android hardware across Photo, Portrait, Video, Night Sight, and Panorama/360°. <strong>Pro</strong>, <strong>Balanced</strong>, and <strong>Lite</strong> passed structural <code>zipalign</code>, <code>apksigner</code> v1/v2/v3, and manifest checks; if you ever hit a runtime quirk on a trimmed tier, upgrade seamlessly using <strong>Universal</strong> (all 4 APKs share the exact same certificate).</p>
+        </details>
+        <details>
+          <summary>What permissions should I enable after installing?<span class="faq-icon" aria-hidden="true">+</span></summary>
+          <p class="faq-body">Allow <strong>Camera</strong>, <strong>Microphone</strong>, and <strong>Photos &amp; videos</strong>. On Vivo OriginOS, Xiaomi HyperOS, Oppo ColorOS, and Samsung One UI, set Battery optimization to <strong>Unrestricted</strong> so <code>40s</code> Night Sight &amp; HDR+ background saves finish uninterrupted.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dark Footer -->
+  <footer class="footer" data-tone-zone="dark">
+    <div class="strip">
+      <div class="strip-inner">
+        <div class="marquee-track">
+          <span>Pixel Camera Pro</span><span class="arrow">↗</span>
+          <span>Android 11–16+</span><span class="arrow">↗</span>
+          <span>Standalone APK</span><span class="arrow">↗</span>
+          <span>Pro · Balanced · Lite</span><span class="arrow">↗</span>
+          <span>Pixel Camera Pro</span><span class="arrow">↗</span>
+          <span>Android 11–16+</span><span class="arrow">↗</span>
+          <span>Standalone APK</span><span class="arrow">↗</span>
+          <span>Pro · Balanced · Lite</span><span class="arrow">↗</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="foot-cols">
+        <div>
+          <h4>Navigation</h4>
+          <a href="#finder">Device Finder</a>
+          <a href="#overview">Overview</a>
+          <a href="#builds">Compare Editions</a>
+          <a href="#faq">Questions</a>
+        </div>
+        <div>
+          <h4>Downloads</h4>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Pro_arm64-v8a.apk">Pro (438 MiB)</a>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Balanced_arm64-v8a.apk">Balanced (367 MiB)</a>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-tiers/PixelCamera_11.3_Lite_arm64-v8a.apk">Lite (262 MiB)</a>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/download/v11.3.038-universal/PixelCamera_11.3_Universal_Android11Plus.apk">Universal (789 MiB)</a>
+        </div>
+        <div>
+          <h4>Releases</h4>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/tag/v11.3.038-tiers" target="_blank" rel="noopener noreferrer">v11.3.038-tiers</a>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro/releases/tag/v11.3.038-universal" target="_blank" rel="noopener noreferrer">v11.3.038-universal</a>
+        </div>
+        <div>
+          <h4>Repository</h4>
+          <a href="https://github.com/smartworldarafath/Pixel_Camera_Pro" target="_blank" rel="noopener noreferrer">Source Tree</a>
+          <a href="https://github.com/smartworldarafath/Samsung_Clock" target="_blank" rel="noopener noreferrer">Samsung Clock Port</a>
+        </div>
+      </div>
+
+      <div class="foot-watermark" aria-hidden="true">Pixel Camera</div>
+
+      <div class="foot-bottom">
+        <span>Pixel Camera Pro · Ported &amp; Engineered for Android 11–16+</span>
+        <span>Design rhythm inspired by Shiopa</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full APK Details & Download Modal -->
+  <div class="modal-backdrop" id="dlModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="tier-pill pro" id="modalBadge">PRO EDITION</span>
+          <h3 id="modalTitle" style="margin:8px 0 4px;font-size:24px;font-weight:600;letter-spacing:-0.04em;">PixelCamera_11.3_Pro_arm64-v8a.apk</h3>
+          <p id="modalDeviceNote" style="margin:0;font-size:14px;color:var(--muted);">Recommended for Vivo X90 Pro</p>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close download details">✕</button>
+      </div>
+
+      <div style="margin-top:18px;display:grid;gap:14px;">
+        <div class="apk-meta-grid">
+          <div class="apk-meta-box"><small>Exact Size</small><strong id="modalSize">—</strong></div>
+          <div class="apk-meta-box"><small>Android Target</small><strong id="modalSdk">—</strong></div>
+          <div class="apk-meta-box"><small>Architecture</small><strong id="modalAbi">—</strong></div>
+          <div class="apk-meta-box"><small>Version Name</small><strong id="modalVer">—</strong></div>
+          <div class="apk-meta-box"><small>Native Libs</small><strong id="modalLibs">—</strong></div>
+          <div class="apk-meta-box"><small>Camera2 Req</small><strong id="modalCam2">—</strong></div>
+        </div>
+
+        <div class="sha-row">
+          <div>
+            <span class="spec-k" style="display:block;">File SHA-256 Checksum</span>
+            <code id="modalSha">—</code>
+          </div>
+          <button type="button" class="copy-btn" id="modalCopySha">Copy</button>
+        </div>
+
+        <div class="sha-row">
+          <div>
+            <span class="spec-k" style="display:block;">Signing Certificate SHA-256</span>
+            <code id="modalCertSha">—</code>
+          </div>
+        </div>
+
+        <div class="list-card">
+          <h4>Install Checklist &amp; Notes</h4>
+          <ul>
+            <li id="modalVerifLi">—</li>
+            <li>Same signing certificate across Pro, Balanced, Lite &amp; Universal (smooth upgrades).</li>
+            <li>Grant Camera, Microphone, and Photos &amp; videos on first launch.</li>
+          </ul>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-top:6px;">
+          <span id="modalDownloadStatus" style="font-size:13.5px;color:var(--emerald);font-weight:500;">Ready to download directly from GitHub Releases.</span>
+          <a id="modalRealDownloadLink" class="btn dark" href="#" download>
+            <span class="btn-l">Download APK Now</span>
+            <span class="btn-a" aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="phones-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
